@@ -415,16 +415,8 @@
           'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
     })(window, document, 'script', 'dataLayer', 'GTM-T4ZG63FK');</script>
 
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-1BC218HCX9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-1BC218HCX9');
-</script>
-  <!-- End Google Tag Manager -->
+    <!-- GA4 measurement ID G-1BC218HCX9 is configured in Google Tag Manager. -->
+    <!-- Do not add a second gtag.js implementation here; it would duplicate events. -->
 
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2073,6 +2065,38 @@
       field.addEventListener('input', () => field.setCustomValidity(''));
     });
 
+    function trackEvent(eventName, parameters = {}) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: eventName,
+        ...parameters
+      });
+    }
+
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href]');
+      if (!link) return;
+
+      const url = new URL(link.href, window.location.href);
+      if (url.hostname === 'wa.me') {
+        trackEvent('whatsapp_click', {
+          link_text: link.textContent.trim().slice(0, 100),
+          link_url: url.origin + url.pathname,
+          page_location: window.location.href
+        });
+      } else if (url.protocol === 'tel:') {
+        const section = link.closest('section');
+        trackEvent('phone_click', {
+          link_location: section && section.id ? section.id : 'site_navigation',
+          page_location: window.location.href
+        });
+      } else if (url.protocol === 'mailto:') {
+        trackEvent('email_click', {
+          page_location: window.location.href
+        });
+      }
+    });
+
     /* ── Enquiry form — opens WhatsApp with entered details ── */
     function submitForm(event) {
       event.preventDefault();
@@ -2091,6 +2115,12 @@
         field.setCustomValidity(value ? '' : message);
       });
       if (!form.reportValidity()) return;
+
+      trackEvent('generate_lead', {
+        lead_method: 'whatsapp_form',
+        matter_type: matter || 'not_selected',
+        page_location: window.location.href
+      });
 
       // Build WhatsApp message with all form fields
       const waText = encodeURIComponent(
