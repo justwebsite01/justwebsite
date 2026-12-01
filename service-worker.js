@@ -1,214 +1,143 @@
 /**
  * Service Worker for Dhende Associates Website
- * Implements offline functionality, caching, and performance optimization
- * 
- * Features:
- * - Network-first for HTML (always try fresh content)
- * - Cache-first for assets (CSS, JS, fonts, images)
- * - Offline fallback page
- * - Background sync for contact forms
+ * Network-first navigation with cached offline fallback and cache-first assets.
  */
 
-const CACHE_NAME = 'dhende-v1';
-const OFFLINE_URL = '/offline.html';
+const CACHE_PREFIX = 'dhende-';
+const CACHE_NAME = `${CACHE_PREFIX}v2`;
+const OFFLINE_URL = new URL('./offline.html', self.registration.scope).href;
 
 const CACHE_ASSETS = [
-  '/',
-  '/index.html',
-  '/criminal-law.html',
-  '/family-law.html',
-  '/cheque-bounce-lawyer-pune.html',
-  '/leave-license-service.html',
-  '/motor-accident-claim-estimator.html',
-  '/maharashtra-stampduty-estimator.html',
-  '/hindu-succession-share-calculator.html',
-  '/nia_138_limitation.html',
-  '/offline.html',
-  '/style.css',
-  '/stylemacpv4.css',
-  '/style-msdr.css',
-  '/favicon.png',
-  '/og-image.png'
+  './',
+  './index.html',
+  './criminal-law.html',
+  './family-law.html',
+  './cheque-bounce-lawyer-pune.html',
+  './leave-license-service.html',
+  './motor-accident-claim-estimator.html',
+  './maharashtra-stampduty-estimator.html',
+  './hindu-succession-share-calculator.html',
+  './nia_138_limitation.html',
+  './offline.html',
+  './manifest.json',
+  './service-worker-registration.js',
+  './style.css',
+  './stylemacpv4.css',
+  './style-msdr.css',
+  './favicon.png',
+  './og-image.png'
 ];
 
-/**
- * Install Event - Cache essential assets
- */
 self.addEventListener('install', (event) => {
-  console.log('[Service Worker] Installing...');
-
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      console.log('[Service Worker] Caching essential assets');
-      return cache.addAll(CACHE_ASSETS);
-    }).then(() => {
-      return self.skipWaiting(); // Activate immediately
-    })
+    caches.open(CACHE_NAME)
+      .then((cache) => {
+        const assets = CACHE_ASSETS.map((asset) => new URL(asset, self.registration.scope).href);
+        return cache.addAll(assets);
+      })
+      .then(() => self.skipWaiting())
+      .catch((error) => {
+        console.error('[Service Worker] Installation failed:', error);
+        throw error;
+      })
   );
 });
 
-/**
- * Activate Event - Clean up old caches
- */
 self.addEventListener('activate', (event) => {
-  console.log('[Service Worker] Activating...');
-
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
+    caches.keys()
+      .then((cacheNames) => Promise.all(
         cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
-            console.log('[Service Worker] Deleting old cache:', cacheName);
+          if (cacheName.startsWith(CACHE_PREFIX) && cacheName !== CACHE_NAME) {
             return caches.delete(cacheName);
           }
+          return undefined;
         })
-      );
-    }).then(() => {
-      return self.clients.claim(); // Take control immediately
-    })
+      ))
+      .then(() => self.clients.claim())
   );
 });
 
-/**
- * Fetch Event - Implement caching strategy
- */
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
+  const scopeUrl = new URL(self.registration.scope);
 
-  // Skip non-GET requests and external domains
-  if (request.method !== 'GET' || !url.origin.includes('dhendeassociates')) {
+  if (
+    request.method !== 'GET' ||
+    url.origin !== scopeUrl.origin ||
+    !url.pathname.startsWith(scopeUrl.pathname)
+  ) {
     return;
   }
 
-  // HTML: Network-first strategy (always try fresh)
   if (request.headers.get('accept')?.includes('text/html')) {
-    return event.respondWith(
-      fetch(request)
-        .then((response) => {
-          // Clone response and cache it
-          if (response && response.status === 200) {
-            const responseClone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(request, responseClone);
-            });
-          }
-          return response;
-        })
-        .catch(() => {
-          // Network failed, try cache
-          return caches.match(request)
-            .then((cachedResponse) => {
-              return cachedResponse || caches.match(OFFLINE_URL);
-            });
-        })
-    );
-  }
-
-  // Assets (CSS, JS, fonts, images): Cache-first strategy
-  if (
-    request.url.includes('.css') ||
-    request.url.includes('.js') ||
-    request.url.includes('.woff') ||
-    request.url.includes('.png') ||
-    request.url.includes('.jpg') ||
-    request.url.includes('.jpeg') ||
-    request.url.includes('.gif') ||
-    request.url.includes('.webp') ||
-    request.url.includes('.svg')
-  ) {
-    return event.respondWith(
-      caches.match(request)
-        .then((cachedResponse) => {
-          if (cachedResponse) {
-            return cachedResponse;
-          }
-
-          return fetch(request).then((response) => {
-            // Cache successful responses
-            if (response && response.status === 200) {
-              const responseClone = response.clone();
-              caches.open(CACHE_NAME).then((cache) => {
-                cache.put(request, responseClone);
-              });
-            }
-            return response;
-          }).catch(() => {
-            // Return placeholder or cached version
-            console.warn('[Service Worker] Failed to fetch:', request.url);
-            return null;
-          });
-        })
-    );
-  }
-});
-
-/**
- * Background Sync - Queue failed submissions
- */
-self.addEventListener('sync', (event) => {
-  if (event.tag === 'sync-contact-form') {
-    event.waitUntil(syncContactForm());
-  }
-});
-
-async function syncContactForm() {
-  try {
-    // Get queued forms from IndexedDB
-    const db = await openDB();
-    const forms = await db.getAll('contact-forms');
-
-    for (const form of forms) {
+    event.respondWith((async () => {
       try {
-        await fetch('/api/contact', {
-          method: 'POST',
-          body: JSON.stringify(form),
-          headers: { 'Content-Type': 'application/json' }
-        });
-
-        // Remove from queue on success
-        await db.delete('contact-forms', form.id);
+        const response = await fetch(request);
+        if (response.ok) {
+          try {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(request, response.clone());
+          } catch (error) {
+            console.warn('[Service Worker] Failed to cache page:', request.url, error);
+          }
+        }
+        return response;
       } catch (error) {
-        console.error('Failed to sync form:', error);
+        console.warn('[Service Worker] Navigation fetch failed; using cached fallback:', request.url, error);
+        const cachedResponse = await caches.match(request);
+        if (cachedResponse) return cachedResponse;
+
+        const offlineResponse = await caches.match(OFFLINE_URL);
+        if (offlineResponse) return offlineResponse;
+
+        return new Response('You are offline. Please try again when you have an internet connection.', {
+          status: 503,
+          statusText: 'Service Unavailable',
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        });
       }
-    }
-  } catch (error) {
-    console.error('Sync failed:', error);
-    throw error; // Retry sync
+    })());
+    return;
   }
-}
 
-/**
- * Helper: Open IndexedDB
- */
-function openDB() {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open('DhendeDB', 1);
+  if (/\.(?:css|js|woff2?|ttf|otf|png|jpe?g|gif|webp|svg|ico|json)$/i.test(url.pathname)) {
+    event.respondWith((async () => {
+      const cachedResponse = await caches.match(request);
+      if (cachedResponse) return cachedResponse;
 
-    request.onerror = () => reject(request.error);
-    request.onsuccess = () => {
-      const db = request.result;
-
-      if (!db.objectStoreNames.contains('contact-forms')) {
-        db.createObjectStore('contact-forms', { keyPath: 'id', autoIncrement: true });
+      try {
+        const response = await fetch(request);
+        if (response.ok) {
+          try {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(request, response.clone());
+          } catch (error) {
+            console.warn('[Service Worker] Failed to cache resource:', request.url, error);
+          }
+        }
+        return response;
+      } catch (error) {
+        console.warn('[Service Worker] Failed to fetch:', request.url, error);
+        return new Response('This resource is unavailable offline.', {
+          status: 503,
+          statusText: 'Service Unavailable',
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        });
       }
+    })());
+  }
+});
 
-      resolve(db);
-    };
-  });
-}
-
-/**
- * Message Event - Allow clients to control the service worker
- */
 self.addEventListener('message', (event) => {
-  if (event.data.action === 'clearCache') {
+  if (event.data && event.data.action === 'clearCache') {
     event.waitUntil(
       caches.delete(CACHE_NAME).then(() => {
-        event.ports[0].postMessage({ success: true });
+        if (event.ports[0]) {
+          event.ports[0].postMessage({ success: true });
+        }
       })
     );
   }
 });
-
-console.log('[Service Worker] Loaded and ready');
