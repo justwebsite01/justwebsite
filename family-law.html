@@ -125,6 +125,7 @@ section{padding:72px 48px}section.alt{background:var(--surface)}.inner{max-width
   gtag('js', new Date());
   gtag('config', 'G-1BC218HCX9');
 </script>
+  <link rel="manifest" href="manifest.json">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4ZG63FK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -593,5 +594,6 @@ function toggleMob(){
 }
 window.addEventListener('scroll',()=>{const nb=document.getElementById('navbar');if(nb){nb.style.boxShadow=window.scrollY>60?'0 2px 24px rgba(0,0,0,0.35)':'none';}});
 </script>
+  <script src="service-worker-registration.js" defer></script>
 </body>
 </html>
