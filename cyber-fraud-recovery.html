@@ -94,6 +94,7 @@
   gtag('js', new Date());
   gtag('config', 'G-1BC218HCX9');
 </script>
+  <link rel="manifest" href="manifest.json">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T4ZG63FK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -419,5 +420,6 @@ var els=document.querySelectorAll('.reveal');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(el){io.observe(el)})}else{els.forEach(function(el){el.classList.add('vis')})}
 })();
 </script>
+  <script src="service-worker-registration.js" defer></script>
 </body>
 </html>
