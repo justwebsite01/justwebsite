@@ -2,9 +2,10 @@
 <html lang="en">
 
 <head>
+  <meta charset="UTF-8" />
 
   <!-- Google Tag Manager -->
-  <script async>(function (w, d, s, l, i) {
+  <script>(function (w, d, s, l, i) {
       w[l] = w[l] || []; w[l].push({
         'gtm.start':
           new Date().getTime(), event: 'gtm.js'
@@ -14,7 +15,6 @@
     })(window, document, 'script', 'dataLayer', 'GTM-T4ZG63FK');</script>
   <!-- End Google Tag Manager -->
 
-  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Performance Optimizations -->
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
@@ -90,8 +90,8 @@
   "@type": "FAQPage",
   "mainEntity": [
     {"@type": "Question", "name": "How do I calculate motor accident claim compensation?", "acceptedAnswer": {"@type": "Answer", "text": "Use our free MACT calculator. Enter claimant details, income, accident date, and injury type. The calculator applies Sarla Verma (2009) and Pranay Sethi (2017) Supreme Court guidelines."}},
-    {"@type": "Question", "name": "What is the Sarla Verma multiplier method?", "acceptedAnswer": {"@type": "Answer", "text": "The Sarla Verma multiplier uses an age-based multiplier table to calculate loss of future earnings: (Annual Income - 1/3) × Multiplier based on victim's age."}},
-    {"@type": "Question", "name": "What does Pranay Sethi judgment cover?", "acceptedAnswer": {"@type": "Answer", "text": "The 2017 judgment fixed conventional compensation heads: Rs. 40,000 loss of estate, Rs. 15,000 funeral expenses, Rs. 40,000 loss of consortium, and updated disability percentages."}}
+    {"@type": "Question", "name": "What is the Sarla Verma multiplier method?", "acceptedAnswer": {"@type": "Answer", "text": "The Sarla Verma method calculates loss of dependency as (annual income after tax, plus future prospects, minus the personal-living-expenses deduction of 1/2, 1/3, 1/4 or 1/5 depending on dependants) × the age-based multiplier."}},
+    {"@type": "Question", "name": "What does Pranay Sethi judgment cover?", "acceptedAnswer": {"@type": "Answer", "text": "The 2017 five-judge bench standardised future prospects (50%/30%/15% for permanent employees and 40%/25%/10% for self-employed persons, by age band) and fixed conventional heads: Rs. 15,000 loss of estate, Rs. 15,000 funeral expenses and Rs. 40,000 loss of consortium, enhanced by 10% every three years."}}
   ]
 }
 </script>
@@ -400,6 +400,148 @@
     }
   </style>
   <link rel="stylesheet" href="site-consistency.css">
+  <!-- ══ MACT estimator — screen fixes + A4 print layout (placed AFTER site CSS so it wins the cascade) ══ -->
+  <style id="mact-print-fixes">
+    /* ---------- screen ---------- */
+    .consent-row { display: flex; gap: .6rem; align-items: flex-start; font-size: .85rem; line-height: 1.45; cursor: pointer; }
+    .consent-row input { margin-top: .2rem; flex: 0 0 auto; width: auto; }
+    .hp-field { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+    #adv-note { white-space: pre-line; }
+    .rv, .rl { overflow-wrap: anywhere; }
+    .rpt-disclaimer { font-size: .78rem; line-height: 1.5; color: #5b4b7a; margin: 0 0 1rem; }
+    @media screen { .print-footer { display: none; } }
+
+    /* ---------- page box: A4, real margins, footer lives in the bottom margin ---------- */
+    @page {
+      size: A4 portrait;
+      margin: 12mm 12mm 17mm 12mm;
+      @top-right { content: "Page " counter(page) " of " counter(pages); font: 8pt 'DM Sans', Arial, sans-serif; color: #6b5d82; }
+      @bottom-center { content: "Adv. Ajinkya Ashok Dhende  |  Dhende Associates, Pune  |  +91 81491 35283  |  ajinkya.dhende@gmail.com  |  www.dhendeassociates.com"; font: 7pt 'DM Sans', Arial, sans-serif; color: #5b4b7a; vertical-align: top; padding-top: 2mm; border-top: .25mm solid #c9a84c; }
+    }
+
+    @media print {
+      html, body {
+        background: #fff !important; color: #1c1233 !important;
+        margin: 0 !important; padding: 0 !important; width: auto !important; height: auto !important;
+        overflow: visible !important; font-size: 9.5pt !important; line-height: 1.35 !important;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+
+      /* Only the report is printed — hide site chrome, form, related links, on-screen disclaimer */
+      body > *:not(.wrap) { display: none !important; }
+      .wrap { display: block !important; max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      .wrap > *:not(#rpt) { display: none !important; }
+      #rpt:not(.show) { display: none !important; }
+      #rpt.show { display: block !important; position: static !important; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: #fff !important; transform: none !important; }
+      #btn-print-wrap { display: none !important; }
+      #rpt *, #rpt *::before, #rpt *::after { box-shadow: none !important; text-shadow: none !important; animation: none !important; transition: none !important; }
+      #rpt a { color: inherit !important; text-decoration: none !important; }
+      #rpt p, #rpt .at, #rpt .lt { orphans: 3; widows: 3; }
+
+      /* ---------- document header (first page only) ---------- */
+      .print-hdr { display: block !important; position: static !important; margin: 0 0 4mm !important; padding: 0 !important; border: 0 !important; background: none !important; }
+      .ph-title-row { display: block !important; margin: 0 !important; padding: 3.2mm 4mm 2.6mm !important; text-align: center; background: #1a0d3b !important; color: #fff !important; border-radius: 1.5mm 1.5mm 0 0; border-bottom: .8mm solid #c9a84c; }
+      .ph-doc-title { margin: 0 0 1mm !important; font-size: 12pt !important; line-height: 1.25 !important; font-weight: 700; letter-spacing: .02em; color: #fff !important; }
+      .ph-doc-sub { margin: 0 !important; font-size: 8.5pt !important; color: #e5d9ff !important; }
+      .ph-meta-bar { display: grid !important; grid-template-columns: 1fr 1.7fr 1.2fr 1fr; gap: 2mm; margin: 0 !important; padding: 2mm 3mm !important; font-size: 8.5pt !important; background: #f4effc !important; border: .25mm solid #d9cdf0; border-top: 0; border-radius: 0 0 1.5mm 1.5mm; }
+      .ph-meta-bar > div { min-width: 0; overflow-wrap: anywhere; }
+
+      /* ---------- section cards: keep together, never force a page break ---------- */
+      .rcard { display: block !important; margin: 0 0 2.5mm !important; padding: 0 !important; border: .25mm solid #d9cdf0 !important; border-radius: 1.5mm !important; background: #fff !important; overflow: visible !important; break-inside: avoid; page-break-inside: avoid; }
+      #comp-section { break-inside: auto !important; page-break-inside: auto !important; }   /* tall: may split between rows */
+      .pb, .rcard.pb { break-before: auto !important; page-break-before: auto !important; }   /* removes forced break = blank gap */
+      .rcard > *:not(.rhd) { margin: 2mm 3mm 0 !important; }
+      .rcard > *:not(.rhd):last-child { margin-bottom: 3mm !important; }
+      .rhd { display: flex !important; align-items: center; gap: 2.5mm; margin: 0 !important; padding: 2mm 3mm !important; font-size: 10.5pt !important; font-weight: 700; line-height: 1.25 !important; color: #1a0d3b !important; background: #f4effc !important; border-bottom: .25mm solid #d9cdf0; break-after: avoid; page-break-after: avoid; }
+      .rhd-badge { flex: 0 0 auto; width: 5.5mm; height: 5.5mm; line-height: 5.5mm; text-align: center; font-size: 8.5pt; border-radius: 50%; background: #1a0d3b !important; color: #fff !important; }
+
+      /* ---------- key/value rows (A, B, D, G) ---------- */
+      .rt { display: block !important; margin: 0; }
+      .rt2c { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 7mm; }
+      .rw { display: flex !important; justify-content: space-between; align-items: baseline; gap: 3mm; padding: .8mm 0 !important; font-size: 9pt !important; border-bottom: .2mm solid #e8e0f6 !important; break-inside: avoid; }
+      .rl { flex: 0 0 40%; min-width: 0; font-weight: 500; color: #5b4b7a !important; }
+      .rv { flex: 1 1 auto; min-width: 0; text-align: right; font-weight: 600; color: #1c1233 !important; overflow-wrap: anywhere; word-break: break-word; }
+      .rv.total-est { font-size: 10pt !important; color: #1a0d3b !important; }
+
+      /* ---------- B. age: hero + stat tiles side by side, saves ~25 mm ---------- */
+      #r-age-section { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4mm; align-items: stretch; }
+      #r-age-section > .rhd, #r-age-section > .rt, #r-age-section > .mbox { grid-column: 1 / -1; }
+      #r-age-section > .rt { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 7mm; }
+      .hero-age { display: flex !important; flex-direction: column; align-items: center; justify-content: center; padding: 2mm !important; text-align: center; background: #f8f4ff !important; border: .2mm solid #e3d9f5; border-radius: 1.5mm; }
+      .ha-num { margin: 0 !important; font-size: 22pt !important; line-height: 1 !important; font-weight: 700; color: #3a1060 !important; }
+      .ha-unit { margin: .8mm 0 0 !important; font-size: 8pt !important; line-height: 1.25 !important; }
+      .sbg { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5mm; }
+      .sb { display: flex; flex-direction: column; justify-content: center; margin: 0 !important; padding: 1.5mm 2mm !important; text-align: center; background: #fff !important; border: .2mm solid #e3d9f5; border-radius: 1.5mm; }
+      .sv { font-size: 14pt !important; line-height: 1.1 !important; font-weight: 700; color: #3a1060 !important; }
+      .sl { font-size: 7.5pt !important; letter-spacing: .06em; text-transform: uppercase; }
+      .mbox { display: flex !important; align-items: center; gap: 4mm; padding: 2.5mm 3mm !important; background: #f8f4ff !important; border: .25mm solid #d9cdf0; border-radius: 1.5mm; break-inside: avoid; }
+      .mbox-num { flex: 0 0 auto; min-width: 13mm; text-align: center; font-size: 20pt !important; line-height: 1 !important; font-weight: 700; color: #3a1060 !important; }
+      .mbox-info { flex: 1 1 auto; min-width: 0; }
+      .mi-l { font-size: 7.5pt !important; letter-spacing: .05em; text-transform: uppercase; color: #5b4b7a !important; }
+      .mi-v { font-size: 9pt !important; }
+      .mchip, .mchip * { color: #3a1060 !important; }
+      .mchip { margin-top: 1mm !important; padding: .8mm 2.5mm !important; font-size: 8pt !important; border: .2mm solid #c9a84c; border-radius: 10mm; background: #fffaf0 !important; }
+
+      /* ---------- C / D. status badges ---------- */
+      .lim-badge, .ins-badge { display: flex !important; align-items: flex-start; gap: 3mm; padding: 2.5mm 3mm !important; border-width: .25mm !important; border-style: solid !important; border-radius: 1.5mm; break-inside: avoid; }
+      .lb-icon, .ib-icon { flex: 0 0 auto; font-size: 13pt !important; line-height: 1 !important; }
+      .lb-title, .ib-title { margin: 0 0 .8mm !important; font-size: 9.5pt !important; font-weight: 700; line-height: 1.25 !important; }
+      .lb-detail, .ib-detail { margin: 0 !important; font-size: 8.8pt !important; line-height: 1.35 !important; overflow-wrap: anywhere; }
+      .legal-box { padding: 2mm 3mm !important; font-size: 8.5pt !important; background: #fffaf0 !important; border: .2mm solid #e3d9f5; border-left: 1mm solid #c9a84c; border-radius: 1mm; break-inside: avoid; }
+      .ll { margin: 0 0 .8mm !important; font-weight: 700; }
+      .lt { margin: 0 !important; line-height: 1.35 !important; }
+      .tl-wrap { break-inside: avoid; }
+      .tl-lbl { margin-bottom: 1.5mm !important; font-size: 8.5pt !important; }
+      .tl-dates { display: flex !important; justify-content: space-between; gap: 2mm; margin-top: 1.5mm !important; font-size: 8pt !important; }
+
+      /* ---------- E. compensation ---------- */
+      .cr { display: flex !important; justify-content: space-between; align-items: baseline; gap: 4mm; margin: 0 !important; padding: 1.1mm 0 !important; font-size: 9pt !important; border-bottom: .2mm solid #eee7f9 !important; break-inside: avoid; page-break-inside: avoid; }
+      .cr > div { flex: 1 1 auto; min-width: 0; }
+      .cl { font-weight: 500; overflow-wrap: anywhere; }
+      .csub { margin-top: .3mm !important; font-size: 7.5pt !important; color: #7a6b96 !important; }
+      .cv { flex: 0 0 auto; text-align: right; white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .cr.hl { padding-left: 1.5mm !important; padding-right: 1.5mm !important; background: #f8f4ff !important; }
+      .cr.ind { padding-left: 4mm !important; }
+      .comp-divider { margin-top: 1.5mm !important; padding-top: .5mm !important; }
+      .comp-spacing { margin-top: 1.5mm !important; }
+      .total-box { display: flex !important; justify-content: space-between; align-items: center; gap: 4mm; margin: 3mm 0 0 !important; padding: 3mm 4mm !important; color: #fff !important; background: #1a0d3b !important; border-radius: 1.5mm; break-inside: avoid; }
+      .tb-l { font-size: 10.5pt !important; font-weight: 700; color: #fff !important; }
+      .tb-s { font-size: 8pt !important; color: #d9cdf0 !important; }
+      .tb-a { flex: 0 0 auto; white-space: nowrap; font-size: 16pt !important; font-weight: 700; color: #e8c97a !important; }
+      .mcg { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm; margin: 3mm 0 0 !important; break-inside: avoid; }
+      .mc { min-width: 0; padding: 2mm 3mm !important; background: #fff !important; border-style: solid; border-width: .2mm .2mm .2mm 1mm; border-top-color: #e3d9f5; border-right-color: #e3d9f5; border-bottom-color: #e3d9f5; border-radius: 1.5mm; }
+      .mc-l { font-size: 7.5pt !important; letter-spacing: .05em; text-transform: uppercase; }
+      .mc-v { font-size: 11pt !important; font-weight: 700; white-space: nowrap; }
+
+      /* ---------- F. apportionment: sliders become static figures ---------- */
+      .ap-title, .ap-range, .ap-child-band { display: none !important; }
+      .ap-wrap { margin: 0 !important; padding: 0 !important; }
+      .ap-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm; }
+      .ap-card { min-width: 0; margin: 0 !important; padding: 2.5mm !important; text-align: center; border: .2mm solid #e3d9f5; border-radius: 1.5mm; break-inside: avoid; }
+      .ap-lbl { margin: 0 0 1mm !important; font-size: 8.5pt !important; font-weight: 700; }
+      .ap-pct { font-size: 14pt !important; line-height: 1.1 !important; font-weight: 700; }
+      .ap-amt { font-size: 9pt !important; white-space: nowrap; }
+
+      /* ---------- G. summary + advocate note ---------- */
+      #r-sum-section { break-inside: auto !important; page-break-inside: auto !important; }
+      .adv-box { padding: 2.5mm 3mm !important; background: #fffaf0 !important; border: .25mm solid #d9cdf0; border-left: 1mm solid #c9a84c; border-radius: 1.5mm; break-inside: auto; }
+      .al { margin: 0 0 1mm !important; font-size: 9.5pt !important; font-weight: 700; }
+      .at { margin: 0 !important; font-size: 9pt !important; line-height: 1.45 !important; white-space: pre-line; overflow-wrap: anywhere; }
+
+      /* ---------- legal framework, disclaimer, contact block ---------- */
+      .legal-ref { display: block !important; margin: 0 0 3.5mm !important; padding: 2.5mm 3mm !important; background: #fff !important; border: .25mm solid #d9cdf0; border-radius: 1.5mm; break-inside: avoid; }
+      .lr-title { margin: 0 0 1.5mm !important; font-size: 9.5pt !important; font-weight: 700; }
+      .lr-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1mm 6mm; }
+      .lr-item { margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: 8pt !important; line-height: 1.3 !important; overflow-wrap: anywhere; }
+      .rpt-disclaimer { display: block !important; margin: 0 0 3mm !important; padding: 2mm 3mm !important; font-size: 7.5pt !important; line-height: 1.35 !important; color: #5b4b7a !important; border: .2mm dashed #cdbfe6; border-radius: 1.5mm; break-inside: avoid; }
+      .copy-box { display: block !important; margin: 0 !important; padding: 2.5mm 3mm !important; text-align: center; font-size: 8pt !important; line-height: 1.4 !important; background: #f8f4ff !important; border: .25mm solid #d9cdf0; border-radius: 1.5mm; break-inside: avoid; }
+      .copy-name { margin: 0 0 .8mm !important; font-size: 10pt !important; font-weight: 700; }
+      .copy-yr { margin-top: .8mm !important; }
+
+      /* ---------- running footer: sits INSIDE the bottom page margin, so it can never overlap content ---------- */
+      .print-footer { display: none !important; }   /* replaced by the @page footer above (fixed footers print on top of content) */
+    }
+  </style>
   <meta name="keywords"
     content="motor accident claim, MACT calculator, Sarla Verma multiplier, Pranay Sethi compensation, Motor Vehicles Act 1988, accident claim estimate, MACT compensation, injury claim, death claim, permanent disability, hit-and-run claims, uninsured vehicle claims, motor accident lawyer Pune, best MACT advocate, accident compensation calculator, motor accident claim estimation, Pune motor accident claims, Maharashtra MACT cases" />
 <!-- Google tag (gtag.js) -->
@@ -518,7 +660,7 @@
             <input type="date" id="f-dob" onchange="onDatesChange()" />
           </div>
           <div class="f">
-            <label>Date of Accident</label>
+            <label for="f-accident">Date of Accident</label>
             <input type="date" id="f-accident" onchange="onDatesChange()" title="Date when the accident occurred" />
             <div class="hint hidden" id="age-hint"></div>
           </div>
@@ -538,20 +680,21 @@
 
         <div class="g3">
           <div class="f">
-            <label>Place of Accident</label>
+            <label for="f-place">Place of Accident</label>
             <input type="text" id="f-place" placeholder="e.g. Pune–Nashik Highway, NH-60" />
           </div>
           <div class="f">
-            <label>FIR Number</label>
+            <label for="f-fir">FIR Number</label>
             <input type="text" id="f-fir" placeholder="e.g. CR No. 42/2023" />
           </div>
           <div class="f">
-            <label>Police Station</label>
+            <label for="f-ps">Police Station</label>
             <input type="text" id="f-ps" placeholder="e.g. Hadapsar P.S., Pune" />
           </div>
           <div class="f">
             <label for="f-forum">MACT / Forum</label>
             <select id="f-forum" aria-label="MACT / Forum">
+              <option value="">— Select forum —</option>
               <option value="MACT, Mumbai">MACT, Mumbai</option>
               <option value="MACT, Pune">MACT, Pune</option>
               <option value="MACT, Nagpur">MACT, Nagpur</option>
@@ -564,11 +707,11 @@
             </select>
           </div>
           <div class="f">
-            <label>MAC Petition / Case Number</label>
+            <label for="f-caseno">MAC Petition / Case Number</label>
             <input type="text" id="f-caseno" placeholder="e.g. MAC Pet. No. 123/2024" />
           </div>
           <div class="f">
-            <label>Offending Vehicle Number</label>
+            <label for="f-vehicle">Offending Vehicle Number</label>
             <input type="text" id="f-vehicle" placeholder="e.g. MH12AB1234" />
           </div>
         </div>
@@ -599,54 +742,44 @@
       <div class="cb">
         <div class="g2 mb14">
           <div class="f">
-            <label>Insurance Company</label>
+            <label for="f-insco">Insurance Company</label>
             <select class="fi" id="f-insco" aria-label="Insurance Company">
-              <option value="Acko Insurance">Acko Insurance</option>
+              <option value="">— Select insurer —</option>
               <option value="Acko General Insurance">Acko General Insurance</option>
-              <option value="Aditya Birla Health Insurance">Aditya Birla Health Insurance</option>
-              <option value="Agriculture Insurance Company of India">Agriculture Insurance Company of India</option>
               <option value="Bajaj Allianz General Insurance">Bajaj Allianz General Insurance</option>
               <option value="Cholamandalam MS General Insurance">Cholamandalam MS General Insurance</option>
-              <option value="Manipal Cigna Health Insurance Company Limited">Manipal Cigna Health Insurance Company
-                Limited</option>
-              <option value="Navi General Insurance Limited">Navi General Insurance Limited</option>
-              <option value="Go Digit Insurance">Go Digit Insurance</option>
-              <option value="Zuno General Insurance">Zuno General Insurance</option>
-              <option value="ECGC Limited">ECGC Limited</option>
               <option value="Future Generali India Insurance">Future Generali India Insurance</option>
+              <option value="Go Digit Insurance">Go Digit Insurance</option>
               <option value="HDFC ERGO General Insurance Company">HDFC ERGO General Insurance Company</option>
               <option value="ICICI Lombard">ICICI Lombard</option>
               <option value="IFFCO TOKIO General Insurance">IFFCO TOKIO General Insurance</option>
-              <option value="Zurich Kotak General Insurance">Zurich Kotak General Insurance</option>
+              <option value="Kshema General Insurance Limited">Kshema General Insurance Limited</option>
               <option value="Liberty General Insurance">Liberty General Insurance</option>
               <option value="Magma General Insurance">Magma General Insurance</option>
-              <option value="Niva Bupa Health Insurance">Niva Bupa Health Insurance</option>
               <option value="National Insurance Company">National Insurance Company</option>
+              <option value="Navi General Insurance Limited">Navi General Insurance Limited</option>
               <option value="New India Assurance">New India Assurance</option>
-              <option value="Raheja QBE General Insurance">Raheja QBE General Insurance</option>
               <option value="Reliance General Insurance">Reliance General Insurance</option>
-              <option value="Care Health Insurance Ltd">Care Health Insurance Ltd</option>
               <option value="Royal Sundaram General Insurance">Royal Sundaram General Insurance</option>
               <option value="SBI General Insurance">SBI General Insurance</option>
               <option value="Shriram General Insurance">Shriram General Insurance</option>
-              <option value="Star Health and Allied Insurance">Star Health and Allied Insurance</option>
               <option value="Tata AIG General Insurance">Tata AIG General Insurance</option>
               <option value="The Oriental Insurance Company">The Oriental Insurance Company</option>
               <option value="United India Insurance Company">United India Insurance Company</option>
-              <option value="Universal Sompo General Insurance Company">Universal Sompo General Insurance Company
-              </option>
-              <option value="Kshema General Insurance Limited">Kshema General Insurance Limited</option>
-              <option value="Galaxy Health Insurance Co Ltd">Galaxy Health Insurance Co Ltd</option>
-              <option value="other">other</option>
+              <option value="Universal Sompo General Insurance Company">Universal Sompo General Insurance Company</option>
+              <option value="Zuno General Insurance">Zuno General Insurance</option>
+              <option value="Zurich Kotak General Insurance">Zurich Kotak General Insurance</option>
+              <option value="Other / Not listed">Other / Not listed</option>
             </select>
           </div>
           <div class="f">
-            <label>Policy Number</label>
+            <label for="f-polno">Policy Number</label>
             <input type="text" id="f-polno" placeholder="e.g. 1401003120P120003" />
           </div>
           <div class="f">
             <label for="f-poltype">Type of Policy</label>
             <select id="f-poltype" aria-label="Type of Policy">
+              <option value="">— Select —</option>
               <option value="Comprehensive (Package)">Comprehensive / Package Policy</option>
               <option value="Own Damage Only">Own Damage Only (OD)</option>
               <option value="Third Party Only">Third Party Only (TP)</option>
@@ -699,7 +832,7 @@
             <div class="f">
               <label for="d-age">Age at Time of Accident</label>
               <div class="sub">Auto-calculated from DOB &amp; accident date entered above</div>
-              <input type="number" id="d-age" value="35" min="1" max="100" oninput="calcDeath()" />
+              <input type="number" id="d-age" value="35" min="0" max="100" oninput="calcDeath()" />
               <div class="hint">Sarla Verma Multiplier (Col.4) → <span id="d-mult-hint">16</span></div>
             </div>
             <div class="f">
@@ -723,7 +856,7 @@
               <input type="number" id="d-tax" value="0" min="0" step="100" oninput="calcDeath()" placeholder="e.g. 0" />
             </div>
             <div class="f">
-              <label for="d-deps">Number of Dependents (including deceased)</label>
+              <label for="d-deps">Number of Dependents (excluding deceased)</label>
               <div class="sub">Determines personal deduction fraction (Sarla Verma)</div>
               <input type="number" id="d-deps" value="4" min="1" max="20" oninput="calcDeath()" placeholder="e.g. 4" />
               <div class="hint">Personal Deduction → <span id="d-ded-hint">1/4 (25%)</span></div>
@@ -792,7 +925,7 @@
             <div class="f">
               <label for="i-age">Age at Time of Accident</label>
               <div class="sub">Auto-calculated from DOB &amp; accident date</div>
-              <input type="number" id="i-age" value="35" min="1" max="100" oninput="calcInjury()" placeholder="35" />
+              <input type="number" id="i-age" value="35" min="0" max="100" oninput="calcInjury()" placeholder="35" />
               <div class="hint hint-pink">Sarla Verma Multiplier → <span id="i-mult-hint">16</span></div>
             </div>
             <div class="f">
@@ -888,7 +1021,7 @@
             </div>
             <div class="f">
               <label for="i-intrate">Rate of Interest (%)</label>
-              <div class="sub">6% – 12%</div>
+              <div class="sub">Commonly 7.5% – 12%; at court's discretion</div>
               <select id="i-intrate" aria-label="Rate of Interest" onchange="calcInjury()"></select>
             </div>
             <div class="f" id="i-permyears-wrap">
@@ -906,6 +1039,32 @@
     <!-- ═══════════════════════════════════════════════════════════════
      GENERATE BUTTON
 ═══════════════════════════════════════════════════════════════ -->
+    <!-- ═══ FOLLOW-UP CONTACT + DATA CONSENT (drives the Google Sheets feed) ═══ -->
+    <div class="card" id="consent-card">
+      <div class="ch">
+        <div class="ch-icon">📨</div>
+        <div class="ch-title">Follow-up &amp; Data Consent</div>
+        <div class="ch-sub">Optional — not printed in the report</div>
+      </div>
+      <div class="cb">
+        <div class="g2 mb14">
+          <div class="f">
+            <label for="f-mobile">Mobile Number (optional)</label>
+            <input type="tel" id="f-mobile" placeholder="e.g. 98XXXXXXXX" autocomplete="tel" inputmode="tel" />
+          </div>
+          <div class="f">
+            <label for="f-email">Email (optional)</label>
+            <input type="email" id="f-email" placeholder="you@example.com" autocomplete="email" />
+          </div>
+        </div>
+        <label class="consent-row" for="f-consent">
+          <input type="checkbox" id="f-consent" />
+          <span>I agree that Dhende Associates may store the details entered above, including personal details of the claimant / deceased, to prepare this estimate and to respond to my enquiry. The report can be generated without ticking this box.</span>
+        </label>
+        <input type="text" id="f-website" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      </div>
+    </div>
+
     <div id="err-box" class="err-box"></div>
     <button class="btn-gen" onclick="generateReport()">
       📋 &nbsp; Generate Complete Report
@@ -932,10 +1091,8 @@
 
       <!-- Print footer (fixed, shown on every print page) -->
       <div class="print-footer">
-        ⚖️ <strong>Adv. Ajinkya Ashok Dhende</strong> &nbsp;|&nbsp;
-        Office No. 1, First Floor, MHADA Commercial Complex, Gokhalenagar, Pune – 411016 &nbsp;|&nbsp;
-        📞 +91 81491 35283 &nbsp;|&nbsp; ✉ ajinkya.dhende@gmail.com &nbsp;|&nbsp;
-        © Copyright Advocate Ajinkya Dhende & Dhende Associates. All rights reserved.
+        ⚖️ <strong>Adv. Ajinkya Ashok Dhende</strong> &nbsp;|&nbsp; Dhende Associates, Office No. 1, First Floor, MHADA Commercial Complex, Gokhalenagar, Pune – 411016<br />
+        📞 +91 81491 35283 &nbsp;|&nbsp; ✉ ajinkya.dhende@gmail.com &nbsp;|&nbsp; www.dhendeassociates.com
       </div>
 
       <!-- ══════════ SECTION A — CASE & PARTY DETAILS ══════════ -->
@@ -964,7 +1121,7 @@
       </div>
 
       <!-- ══════════ SECTION B — AGE VERIFICATION ══════════ -->
-      <div class="rcard no-brk">
+      <div class="rcard no-brk" id="r-age-section">
         <div class="rhd">
           <div class="rhd-badge">B</div> Age Verification at Time of Accident
         </div>
@@ -1271,7 +1428,7 @@
       </div>
 
       <!-- ══════════ SECTION G — SUMMARY FOR MACT ══════════ -->
-      <div class="rcard no-brk">
+      <div class="rcard no-brk" id="r-sum-section">
         <div class="rhd">
           <div class="rhd-badge">G</div> Summary for MACT Proceedings
         </div>
@@ -1318,6 +1475,10 @@
       </div>
 
       <!-- ══════════ COPYRIGHT ══════════ -->
+      <div class="rpt-disclaimer no-brk">
+        <strong>Disclaimer:</strong> Indicative estimate only, based on Sarla Verma v. DTC (2009) and NIC v. Pranay Sethi (2017). The amount actually awarded by the Tribunal or High Court depends on evidence, medical proof and judicial discretion. This report is not a substitute for professional legal advice.
+      </div>
+
       <div class="copy-box no-brk">
         <div class="copy-name">⚖️ ADV. AJINKYA ASHOK DHENDE</div>
         <div class="copy-detail">
@@ -1393,17 +1554,17 @@
        SARLA VERMA MULTIPLIER TABLE — Column 4
     ═══════════════════════════════════════════════════════════════ */
     const SV = [
-      { max: 15, m: 15, label: 'Up to 15 years' },
-      { max: 20, m: 18, label: '15–20 years' },
+      { max: 15, m: 20, label: 'Up to 15 years' },
+      { max: 20, m: 18, label: '16–20 years' },
       { max: 25, m: 18, label: '21–25 years' },
       { max: 30, m: 17, label: '26–30 years' },
       { max: 35, m: 16, label: '31–35 years' },
       { max: 40, m: 15, label: '36–40 years' },
-      { max: 45, m: 13, label: '41–45 years' },
-      { max: 50, m: 11, label: '46–50 years' },
+      { max: 45, m: 14, label: '41–45 years' },
+      { max: 50, m: 13, label: '46–50 years' },
       { max: 55, m: 11, label: '51–55 years' },
       { max: 60, m: 9, label: '56–60 years' },
-      { max: 65, m: 8, label: '61–65 years' },
+      { max: 65, m: 7, label: '61–65 years' },
       { max: 999, m: 5, label: 'Above 65 years' }
     ];
     function getSV(age) { return SV.find(r => age <= r.max) || SV[SV.length - 1]; }
@@ -1437,18 +1598,22 @@
       return '1/5 (20%)';
     }
 
-    /* Conventional heads — 10% every 3 years from Oct 2017 */
-    function getConv() {
-      const base = { consortium: 40000, estate: 15000, funeral: 15000 };
-      const n = Math.floor((new Date().getFullYear() - 2017) / 3);
+    /* Conventional heads — Pranay Sethi (31 Oct 2017): 10% enhancement for every completed block of 3 years */
+    const CONV_BASE_DATE = new Date(2017, 9, 31);
+    function getConv(ref) {
+      ref = ref || new Date();
+      let yrs = ref.getFullYear() - CONV_BASE_DATE.getFullYear();
+      if (ref < new Date(ref.getFullYear(), 9, 31)) yrs--;          /* anniversary (31 Oct) not yet reached */
+      const n = Math.max(0, Math.floor(yrs / 3));
       const f = Math.pow(1.1, n);
+      const base = { consortium: 40000, estate: 15000, funeral: 15000 };
       return {
         consortium: Math.round(base.consortium * f),
         estate: Math.round(base.estate * f),
         funeral: Math.round(base.funeral * f)
       };
     }
-    const CONV = getConv();
+    let CONV = getConv();
 
     /* Toggle card state */
     const TS = { consortium: true, estate: true, funeral: true };
@@ -1460,9 +1625,12 @@
     function set(id, v) { const e = el(id); if (e) e.textContent = v; }
     function val(id) { return el(id) ? el(id).value.trim() : ''; }
     function num(id) { return parseFloat(el(id) ? el(id).value : 0) || 0; }
+    /* toggles BOTH the .hidden class and inline display (inline-only toggling cannot un-hide a .hidden element) */
+    function show(id, on, disp) { const e = el(id); if (!e) return; e.classList.toggle('hidden', !on); e.style.display = on ? (disp || '') : 'none'; }
 
     function fmt(n) {
-      return '₹ ' + Math.round(Math.abs(n)).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+      const r = Math.round(n);
+      return (r < 0 ? '− ' : '') + '₹ ' + Math.abs(r).toLocaleString('en-IN', { maximumFractionDigits: 0 });
     }
     function pct(n) { return (n * 100).toFixed(0) + '%'; }
 
@@ -1478,7 +1646,7 @@
     function daysBetween(d1, d2) {
       const a = (typeof d1 === 'string') ? parseDate(d1) : d1;
       const b = (typeof d2 === 'string') ? parseDate(d2) : d2;
-      return Math.floor((b - a) / 86400000);
+      return Math.round((b - a) / 86400000);
     }
     function ageCalc(dob, ref) {
       // accepts Date objects
@@ -1498,17 +1666,19 @@
       return 'Senior Citizen (60+ years)';
     }
 
-    /* ═══ POPULATE INTEREST RATE SELECTS (1–18%) ════════════════ */
+    /* ═══ POPULATE INTEREST RATE SELECTS (1–18%, plus 7.5%) ════════════════ */
     function populateInterestOptions() {
+      const rates = [];
+      for (let r = 1; r <= 18; r++) { rates.push(r); if (r === 7) rates.push(7.5); }
       ['d-intrate', 'i-intrate'].forEach(id => {
         const sel = el(id);
-        for (let r = 1; r <= 18; r++) {
+        rates.forEach(r => {
           const opt = document.createElement('option');
           opt.value = r;
-          opt.textContent = r + '%' + (r === 7 ? ' (Minimum Common)' : r === 9 ? ' (Most Common)' : r === 12 ? ' (Maximum Common)' : '');
-          if (r === 7) opt.selected = true;
+          opt.textContent = r + '%' + (r === 7.5 ? ' (Commonly awarded — default)' : r === 9 ? ' (Commonly awarded)' : '');
+          if (r === 7.5) opt.selected = true;
           sel.appendChild(opt);
-        }
+        });
       });
     }
 
@@ -1572,60 +1742,91 @@
     }
 
     /* ═══ LIMITATION CHECK ═══════════════════════════════════ */
-    const LIMIT_CUTOFF = new Date(2022, 3, 1); /* 1 Apr 2022 local time */
+    const LIMIT_CUTOFF = new Date(2022, 3, 1); /* 1 Apr 2022 local time — S.166(3) as inserted by Act 32 of 2019 */
 
-    function onFilingChange() {
-      const accStr = val('f-accident');
-      const filingStr = val('f-filing');
-      const badge = el('lim-inline');
+    const SC_NOTE = 'Supreme Court interim order dated 04-Nov-2025 (ICICI Lombard General Insurance Co. Ltd. v. Ayiti Navaneetha, SLP(C) 8412-8413/2023) directs Tribunals and High Courts not to dismiss claim petitions as time-barred under S.166(3) while the validity of the provision is pending (Bhagirathi Dash v. Union of India, W.P.(C) 166/2024). Verify the current status before relying on this.';
 
-      badge.className = 'inline-status';
-      badge.textContent = '';
+    /* Adds whole months without day-of-month overflow (31 Aug + 6 months = 28/29 Feb, not 3 Mar) */
+    function addMonths(d, n) {
+      const t = new Date(d.getFullYear(), d.getMonth() + n, 1);
+      const last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
+      t.setDate(Math.min(d.getDate(), last));
+      return t;
+    }
+    function ymd(d) {
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
 
-      if (!accStr) { badge.classList.add('show', 'is-grey'); badge.textContent = '⚪ Enter accident date first'; return; }
+    /* Single source of truth for the form badge AND the report section */
+    function calcLimitation(accStr, filingStr) {
+      const r = { status: 'na', title: 'Not Assessed', detail: '—', legal: '', summary: 'Not assessed', inline: '', inlineCls: 'is-grey', error: '' };
 
-      const accDate = parseDate(accStr);
+      if (!accStr) { r.inline = '⚪ Enter accident date first'; return r; }
+      const acc = parseDate(accStr);
+      if (isNaN(acc)) { r.error = 'Invalid accident date.'; r.inline = '⚪ Please enter a valid accident date'; return r; }
 
-      if (accDate < LIMIT_CUTOFF) {
-        badge.classList.add('show', 'is-grey');
-        badge.textContent = '⚪ Accident before 01-Apr-2022 — standard limitation applies';
-        return;
+      if (acc < LIMIT_CUTOFF) {
+        r.status = 'na';
+        r.title = '⚪ Pre-April 2022 Accident — 6-Month Bar Not Applied';
+        r.detail = `Accident occurred on ${fmtDate(accStr)}, before 01 April 2022 (the date from which the six-month limit in Section 166(3), inserted by the Motor Vehicles (Amendment) Act, 2019, operates). The earlier limitation was omitted by the 1994 amendment, so this tool applies no statutory time-bar to this claim.`;
+        r.summary = 'Pre-April 2022 — 6-month limit not applied';
+        r.legal = 'This tool applies the 01-Apr-2022 cut-off by date of accident. Courts may treat the cut-off differently (for example by date of filing) — verify the position of the concerned High Court.';
+        r.inline = '⚪ Accident before 01-Apr-2022 — 6-month limit not applied';
+        return r;
       }
+
+      const deadline = addMonths(acc, 6);
+      const deadlineStr = ymd(deadline);
 
       if (!filingStr) {
-        badge.classList.add('show', 'is-warn');
-        badge.textContent = '⚠️ Post 01-Apr-2022 accident — enter filing date to check 6-month limit';
-        return;
+        r.status = 'warn';
+        r.title = '⚠️ Post 01-Apr-2022 — Filing Date Not Entered';
+        r.detail = `Accident occurred on ${fmtDate(accStr)}, after 01 April 2022. Under Section 166(3) of the MV Act the application must be made within 6 months of the accident (deadline: ${fmtDate(deadlineStr)}). Filing date has not been entered — please verify compliance.`;
+        r.summary = `Post Apr 2022 — deadline ${fmtDate(deadlineStr)} — filing date not entered`;
+        r.legal = 'Section 166(3), MV Act 1988 (as inserted w.e.f. 01-Apr-2022): no application for compensation shall be entertained unless made within six months of the occurrence of the accident. ' + SC_NOTE;
+        r.inline = '⚠️ Post 01-Apr-2022 accident — enter filing date to check 6-month limit';
+        r.inlineCls = 'is-warn';
+        return r;
       }
 
-      const filingDate = parseDate(filingStr);
-      if (isNaN(filingDate)) {
-        showErr('Invalid filing date entered.');
-        badge.classList.add('show', 'is-grey');
-        badge.textContent = '⚪ Please enter a valid filing date';
-        return;
+      const filing = parseDate(filingStr);
+      if (isNaN(filing)) { r.error = 'Invalid filing date entered.'; r.inline = '⚪ Please enter a valid filing date'; return r; }
+      if (filing < acc) {
+        r.error = 'Filing date cannot be before the accident date.';
+        r.inline = '❌ Filing date is before the accident date';
+        r.inlineCls = 'is-err';
+        return r;
       }
 
-      if (filingDate < accDate) {
-        showErr('Filing date cannot be before the accident date.');
-        badge.classList.add('show', 'is-err');
-        badge.textContent = '❌ Filing date is before the accident date';
-        return;
-      }
-
-      const deadline = new Date(accDate.getFullYear(), accDate.getMonth() + 6, accDate.getDate());
-      const deadlineStr2 = `${deadline.getFullYear()}-${String(deadline.getMonth() + 1).padStart(2, '0')}-${String(deadline.getDate()).padStart(2, '0')}`;
       const daysGap = daysBetween(accStr, filingStr);
-
-      if (filingDate <= deadline) {
-        const rem = daysBetween(filingStr, deadlineStr2);
-        badge.classList.add('show', 'is-ok');
-        badge.textContent = `✅ Filed in time — ${daysGap} days after accident (${rem} days before deadline)`;
+      if (filing <= deadline) {
+        const rem = daysBetween(filingStr, deadlineStr);
+        r.status = 'ok';
+        r.title = '✅ Filed Within 6 Months — COMPLIANT';
+        r.detail = `MAC Petition filed on ${fmtDate(filingStr)}, ${daysGap} day(s) after the accident. The 6-month deadline was ${fmtDate(deadlineStr)}, so ${rem} day(s) remained.`;
+        r.summary = `✅ Filed within 6 months — ${daysGap} days after accident`;
+        r.legal = 'The petition appears to have been filed within the six-month period in Section 166(3), MV Act 1988, so no limitation objection should arise on these dates.';
+        r.inline = `✅ Filed in time — ${daysGap} days after accident (${rem} days before deadline)`;
+        r.inlineCls = 'is-ok';
       } else {
-        const over = daysBetween(deadlineStr2, filingStr);
-        badge.classList.add('show', 'is-err');
-        badge.textContent = `❌ Time-barred — filed ${over} days AFTER 6-month deadline`;
+        const over = daysBetween(deadlineStr, filingStr);
+        r.status = 'barred';
+        r.title = '❌ Beyond 6 Months — Potential Time-Bar';
+        r.detail = `MAC Petition filed on ${fmtDate(filingStr)}, ${daysGap} day(s) after the accident. The 6-month deadline was ${fmtDate(deadlineStr)}; filing appears to be ${over} day(s) late. Prepare an application explaining the delay.`;
+        r.summary = `❌ Filed ${over} days after 6-month deadline — delay to be explained`;
+        r.legal = 'Whether delay beyond six months can be condoned (e.g. under S.5, Limitation Act) has been contested before High Courts, as S.166(3) as inserted in 2022 carries no proviso. ' + SC_NOTE;
+        r.inline = `❌ Beyond 6 months — filed ${over} days AFTER deadline`;
+        r.inlineCls = 'is-err';
       }
+      return r;
+    }
+
+    function onFilingChange() {
+      const badge = el('lim-inline');
+      const r = calcLimitation(val('f-accident'), val('f-filing'));
+      badge.className = 'inline-status show ' + r.inlineCls;
+      badge.textContent = r.inline;
+      if (r.error) showErr(r.error);
     }
 
     /* ═══ TOGGLE CONVENTIONAL CARDS ════════════════════════ */
@@ -1639,9 +1840,8 @@
 
     /* ═══ INJURY HELPERS ═════════════════════════════════════ */
     function toggleTempYears() {
-      const isTemp = el('i-distype').value === 'temporary';
-      el('i-tempyears-wrap').style.display = isTemp ? '' : 'none';
-      el('i-permyears-wrap').style.display = isTemp ? 'none' : '';
+      /* Period of incapacity only for temporary disability; "years pending" (interest) is needed in both cases */
+      show('i-tempyears-wrap', el('i-distype').value === 'temporary');
     }
     function updateScopeLbl() {
       el('i-scope-lbl').textContent = el('i-disscope').value === 'wholebody'
@@ -1672,10 +1872,49 @@
     }
 
     /* ═══ ERROR ═══════════════════════════════════════════ */
+    let errTimer = null;
     function showErr(msg) {
-      el('err-box').textContent = msg;
-      el('err-box').classList.add('show');
-      setTimeout(() => el('err-box').classList.remove('show'), 7000);
+      const b = el('err-box');
+      b.textContent = msg;
+      b.classList.add('show');
+      clearTimeout(errTimer);
+      errTimer = setTimeout(() => b.classList.remove('show'), 7000);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       GOOGLE SHEETS DATA FEED
+       1. Deploy the Apps Script (Code.gs) as a Web App and paste its /exec URL below.
+       2. SHEETS_TOKEN must match SECRET in Code.gs (basic spam guard — it is visible in page source).
+       Data is sent ONLY when the visitor ticks the consent box.
+    ═══════════════════════════════════════════════════════════════ */
+    const SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyrkrb0p6ojU47Pd0-F0hyd1zfA0pUkK9XZL0LW5j3D2rMjTlAeAeI5RNfr2VkNny4/exec';          /* e.g. 'https://script.google.com/macros/s/AKfy.../exec' */
+    const SHEETS_TOKEN = 'Asmi@1102';
+
+    function sendToSheet(rec) {
+      try {
+        if (!SHEETS_WEBHOOK_URL) return;
+        if (!el('f-consent') || !el('f-consent').checked) return;
+        if (el('f-website') && el('f-website').value) return;           /* honeypot */
+        rec.token = SHEETS_TOKEN;
+        rec.consent = 'Yes';
+        rec.contact_mobile = val('f-mobile');
+        rec.contact_email = val('f-email');
+        rec.page_url = location.href.split('#')[0];
+        rec.user_agent = navigator.userAgent;
+        const body = JSON.stringify(rec);
+        /* text/plain + no-cors avoids the CORS pre-flight that Apps Script cannot answer */
+        fetch(SHEETS_WEBHOOK_URL, {
+          method: 'POST', mode: 'no-cors', keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body
+        }).catch(() => { try { navigator.sendBeacon(SHEETS_WEBHOOK_URL, body); } catch (_) { } });
+      } catch (err) { console.warn('Sheet feed skipped:', err); }
+    }
+
+    function refreshConvCards() {
+      CONV = getConv();
+      el('amt-consortium').textContent = fmt(CONV.consortium);
+      el('amt-estate').textContent = fmt(CONV.estate);
+      el('amt-funeral').textContent = fmt(CONV.funeral);
     }
 
     /* ═══════════════════════════════════════════════════════════════
@@ -1703,104 +1942,85 @@
       const caseno = val('f-caseno');
       const notes = val('f-notes');
 
-      /* ─ Validate ─ */
+      /* ─ Validate (everything BEFORE the DOM is touched) ─ */
       if (!dobStr) return showErr('Please enter the Date of Birth.');
       if (!accStr) return showErr('Please enter the Date of Accident.');
       const dob = parseDate(dobStr), acc = parseDate(accStr), today = new Date();
+      if (isNaN(dob) || isNaN(acc)) return showErr('Invalid date entered. Please check Date of Birth and Date of Accident.');
       if (dob >= acc) return showErr('Date of Birth must be before Date of Accident.');
       if (acc > today) return showErr('Date of Accident cannot be in the future.');
+      if (filingStr && parseDate(filingStr) < acc) return showErr('Filing date cannot be before the accident date.');
+      if (polstart && polend && parseDate(polstart) > parseDate(polend)) return showErr('Policy Start Date cannot be after Policy End Date.');
 
-      /* ─── A. AGE ─── */
+      const numIds = claimtype === 'death'
+        ? ['d-income', 'd-tax', 'd-deps', 'd-treatment', 'd-years']
+        : ['i-income', 'i-tax', 'i-dispct', 'i-funcpct', 'i-treatment', 'i-pain', 'i-attendant', 'i-years', 'i-tempyears'];
+      if (numIds.some(id => num(id) < 0)) return showErr('Negative values are not allowed in the calculation fields.');
+      if (claimtype === 'death') {
+        if (num('d-deps') < 1) return showErr('Number of dependents must be at least 1.');
+        if (num('d-tax') > num('d-income')) return showErr('Monthly tax deduction cannot exceed monthly gross income.');
+      } else {
+        if (num('i-tax') > num('i-income')) return showErr('Monthly tax deduction cannot exceed monthly gross income.');
+        if (num('i-dispct') > 100 || num('i-funcpct') > 100) return showErr('Disability percentages cannot exceed 100%.');
+      }
+
+      /* ─── A. AGE (single source of truth: DOB + accident date) ─── */
       const age = ageCalc(dob, acc);
-      const totalDays = Math.floor((acc - dob) / 86400000);
+      el('d-age').value = age.years;   /* keep live-form fields in step with the report */
+      el('i-age').value = age.years;
+      calcDeath(); calcInjury();
+      const totalDays = Math.round((acc - dob) / 86400000);
       const totalMths = (totalDays / 30.4375).toFixed(2);
       const fracYrs = (totalDays / 365.25).toFixed(4);
       const svRow = getSV(age.years);
 
       /* ─── B. LIMITATION ─── */
-      let limStatus = 'na', limTitle = '', limDetail = '', limLegal = '', limSummary = '';
-      const accDate = parseDate(accStr);
-
-      if (accDate < LIMIT_CUTOFF) {
-        limStatus = 'na';
-        limTitle = '⚪ Pre-April 2022 Accident — Standard Limitation';
-        limDetail = `Accident occurred on ${fmtDate(accStr)}, which is before 01 April 2022. The strict 6-month limitation under Section 166(3) as currently enforced does not apply. The standard limitation period and condonation provisions apply.`;
-        limSummary = 'Pre-April 2022 — 6-month limit not applicable';
-      } else {
-        const deadline = new Date(accDate.getFullYear(), accDate.getMonth() + 6, accDate.getDate());
-        const deadlineStr = `${deadline.getFullYear()}-${String(deadline.getMonth() + 1).padStart(2, '0')}-${String(deadline.getDate()).padStart(2, '0')}`;
-
-        if (!filingStr) {
-          limStatus = 'warn';
-          limTitle = '⚠️ Post 01-Apr-2022 — Filing Date Not Entered';
-          limDetail = `Accident occurred on ${fmtDate(accStr)}, after 01 April 2022. Under Section 166(3) of the MV Act, the MAC Petition must be filed within 6 months of the accident (deadline: ${fmtDate(deadlineStr)}). Filing date has not been entered — please verify compliance.`;
-          limSummary = `Post Apr 2022 — deadline ${fmtDate(deadlineStr)} — filing date not entered`;
-          limLegal = `Under Section 166(3) of the Motor Vehicles Act, 1988, no application for compensation shall be entertained unless it is made within 6 months of the occurrence of the accident. The proviso permits condonation of delay if sufficient cause is shown. Ref: <em>S. 166(3) MV Act 1988 as amended; Divya v. National Insurance Co. Ltd.</em>`;
-        } else {
-          const filingDate = parseDate(filingStr);
-          const daysAfter = daysBetween(accStr, filingStr);
-          if (filingDate <= deadline) {
-            const rem = daysBetween(filingStr, deadlineStr);
-            limStatus = 'ok';
-            limTitle = '✅ Filed Within Limitation Period — COMPLIANT';
-            limDetail = `MAC Petition filed on ${fmtDate(filingStr)}, which is ${daysAfter} day(s) after the accident. The 6-month statutory deadline was ${fmtDate(deadlineStr)}. Filing is within time — ${rem} day(s) remained before the deadline expired.`;
-            limSummary = `✅ Filed within 6 months — ${daysAfter} days after accident`;
-            limLegal = `MAC Petition has been filed within the 6-month limitation period prescribed under Section 166(3) of the Motor Vehicles Act, 1988. The claim is maintainable on the ground of limitation. No condonation of delay is required.`;
-          } else {
-            const over = daysBetween(deadlineStr, filingStr);
-            limStatus = 'barred';
-            limTitle = '❌ Potential Time-Bar — Filed After 6-Month Deadline';
-            limDetail = `MAC Petition filed on ${fmtDate(filingStr)}, which is ${daysAfter} day(s) after the accident. The 6-month statutory deadline was ${fmtDate(deadlineStr)}. Filing appears to be ${over} day(s) LATE. An application for condonation of delay with sufficient cause is necessary.`;
-            limSummary = `❌ Filed ${over} days after 6-month deadline — condonation required`;
-            limLegal = `Under Section 166(3) of the Motor Vehicles Act, 1988, the MAC Petition appears to have been filed beyond the 6-month limitation period. A formal application for condonation of delay with an affidavit showing sufficient cause must be filed. The Tribunal has discretion to condone delay. Ref: <em>Oriental Insurance Co. v. Dharam Chand, (2012) — condonation discretion of Tribunal.</em>`;
-          }
-        }
-      }
-
-      /* Apply limitation badge in report */
-      const limBadge = el('r-lim-badge');
-      limBadge.className = 'lim-badge ' + limStatus;
-      set('r-lim-title', limTitle);
-      set('r-lim-detail', limDetail);
-      if (limLegal) {
-        el('r-lim-legal').style.display = 'block';
-        el('r-lim-legal-txt').innerHTML = limLegal;
-      } else {
-        el('r-lim-legal').style.display = 'none';
-      }
+      const lim = calcLimitation(accStr, filingStr);
+      el('r-lim-badge').className = 'lim-badge ' + lim.status;
+      set('r-lim-title', lim.title.replace(/^[^A-Za-z0-9]+/u, ''));
+      set('r-lim-detail', lim.detail);
+      if (lim.legal) { el('r-lim-legal-txt').textContent = lim.legal; show('r-lim-legal', true); }
+      else show('r-lim-legal', false);
 
       /* ─── C. INSURANCE ─── */
-      let covStatus = 'unknown', verdictText = '', detailText = '', legalText = '';
+      let covStatus = 'unknown', verdictText = '', detailText = '';
       let tlPct = 0, tlColor = '#9ca3af';
+      const odOnly = poltype === 'Own Damage Only';
 
-      const hasPolicy = polstart && polend;
+      const hasPolicy = !!(polstart && polend);
       if (hasPolicy) {
         const ps_d = parseDate(polstart), pe_d = parseDate(polend);
-        if (ps_d > pe_d) return showErr('Policy Start Date cannot be after Policy End Date.');
         const covered = acc >= ps_d && acc <= pe_d;
-        const polDays = Math.max(0, Math.floor((pe_d - ps_d) / 86400000));
-        const fromStart = Math.max(0, Math.floor((acc - ps_d) / 86400000));
-        const toEnd = Math.max(0, Math.floor((pe_d - acc) / 86400000));
+        const polDays = Math.max(0, Math.round((pe_d - ps_d) / 86400000) + 1);   /* end date is inclusive */
+        const fromStart = Math.max(0, Math.round((acc - ps_d) / 86400000));
+        const toEnd = Math.max(0, Math.round((pe_d - acc) / 86400000));
         const pYrs = Math.floor(polDays / 365), pMths = Math.floor((polDays % 365) / 30);
-        set('r-polduration', `${pYrs} yr${pYrs !== 1 ? 's' : ''} ${pMths} mo${pMths !== 1 ? 's' : ''} (${polDays.toLocaleString()} days)`);
+        set('r-polduration', `${pYrs} yr${pYrs !== 1 ? 's' : ''} ${pMths} mo${pMths !== 1 ? 's' : ''} (${polDays.toLocaleString('en-IN')} days)`);
+        const edge = (acc.getTime() === ps_d.getTime() || acc.getTime() === pe_d.getTime())
+          ? ' The accident fell on the first/last day of the policy — verify the exact time of inception/expiry on the policy schedule.' : '';
 
-        if (covered) {
+        if (covered && odOnly) {
+          covStatus = 'unknown';
+          verdictText = '⚠️ OWN-DAMAGE POLICY — Third-Party Liability Not Covered';
+          detailText = 'The accident date falls within the policy period, but the policy type is Own Damage only, which does not cover third-party (MACT) liability. Verify whether a separate liability / TP policy was in force.' + edge;
+          tlPct = (polDays > 0) ? Math.round((fromStart / polDays) * 100) : 0; tlColor = '#f59e0b';
+        } else if (covered) {
           covStatus = 'covered';
           verdictText = '✅ POLICY WAS ACTIVE — Accident is Covered';
-          detailText = `The insurance policy was valid on the date of accident. Accident occurred ${fromStart.toLocaleString()} day(s) after policy inception and ${toEnd.toLocaleString()} day(s) before expiry.`;
+          detailText = `The insurance policy was valid on the date of accident. Accident occurred ${fromStart.toLocaleString('en-IN')} day(s) after policy inception and ${toEnd.toLocaleString('en-IN')} day(s) before expiry.` + edge;
           tlPct = (polDays > 0) ? Math.round((fromStart / polDays) * 100) : 0;
           tlColor = '#14b8a6';
         } else if (acc < ps_d) {
-          const gap = Math.floor((ps_d - acc) / 86400000);
+          const gap = Math.round((ps_d - acc) / 86400000);
           covStatus = 'not-covered';
           verdictText = '❌ POLICY NOT YET ACTIVE — Accident NOT Covered';
-          detailText = `Accident occurred ${gap.toLocaleString()} day(s) BEFORE the policy came into force. Policy commenced: ${fmtDate(polstart)}; Accident: ${fmtDate(accStr)}.`;
+          detailText = `Accident occurred ${gap.toLocaleString('en-IN')} day(s) BEFORE the policy came into force. Policy commenced: ${fmtDate(polstart)}; Accident: ${fmtDate(accStr)}.`;
           tlPct = 0; tlColor = '#f87171';
         } else {
-          const expired = Math.floor((acc - pe_d) / 86400000);
+          const expired = Math.round((acc - pe_d) / 86400000);
           covStatus = 'not-covered';
           verdictText = '❌ POLICY HAD EXPIRED — Accident NOT Covered';
-          detailText = `The policy had expired ${expired.toLocaleString()} day(s) BEFORE the accident. Policy expired: ${fmtDate(polend)}; Accident: ${fmtDate(accStr)}.`;
+          detailText = `The policy had expired ${expired.toLocaleString('en-IN')} day(s) BEFORE the accident. Policy expired: ${fmtDate(polend)}; Accident: ${fmtDate(accStr)}.`;
           tlPct = 100; tlColor = '#f87171';
         }
 
@@ -1810,26 +2030,36 @@
         set('tl-start', fmtDate(polstart));
         set('tl-end', fmtDate(polend));
         set('tl-acc', '▲ ' + fmtDate(accStr));
-        el('timeline-wrap').style.display = 'block';
+        show('timeline-wrap', true, 'block');
       } else {
-        covStatus = 'unknown';
         verdictText = '⚠️ Policy Dates Not Provided';
         detailText = 'Insurance policy start/end dates were not entered. Coverage status cannot be determined. Obtain policy certificate and verify.';
         set('r-polduration', '—');
-        el('timeline-wrap').style.display = 'none';
+        show('timeline-wrap', false);
       }
 
-      const insBadge = el('ins-badge');
-      insBadge.className = 'ins-badge ' + covStatus;
-      set('ins-verdict', verdictText);
+      el('ins-badge').className = 'ins-badge ' + covStatus;
+      set('ins-verdict', verdictText.replace(/^[^A-Za-z0-9]+/u, ''));
       set('ins-detail', detailText);
       el('ins-icon').textContent = covStatus === 'covered' ? '✅' : covStatus === 'not-covered' ? '❌' : '⚠️';
 
       /* ─── D. COMPENSATION ─── */
+      refreshConvCards();
       let totalComp = 0;
+      const reportId = 'MACT-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
+      const rec = {
+        report_id: reportId,
+        submitted_local: new Date().toString(),
+        claim_type: claimtype, name, dob: dobStr, accident_date: accStr, filing_date: filingStr,
+        place, fir_no: fir, police_station: ps, forum, case_no: caseno, vehicle_no: vehicle,
+        insurer: insco, policy_no: polno, policy_type: poltype, policy_start: polstart, policy_end: polend,
+        coverage_status: covStatus, limitation_status: lim.status,
+        age_years: age.years, age_months: age.months, age_days: age.days, multiplier: svRow.m,
+        advocate_notes: notes
+      };
 
       if (claimtype === 'death') {
-        const dAge = num('d-age');
+        const dAge = age.years;
         const dInc = num('d-income');
         const dTax = num('d-tax');
         const dDeps = num('d-deps');
@@ -1862,10 +2092,10 @@
         set('cd-dep', fmt(dep));
         set('cd-multlabel', `× Sarla Verma Multiplier (${mult}) — Age ${dAge} yrs [${getSV(dAge).label}]`);
         set('cd-lossdep', fmt(lDep));
-        el('crow-consortium').style.display = TS.consortium ? '' : 'none';
-        el('crow-estate').style.display = TS.estate ? '' : 'none';
-        el('crow-funeral').style.display = TS.funeral ? '' : 'none';
-        el('crow-dtreat').style.display = dTreat > 0 ? '' : 'none';
+        show('crow-consortium', TS.consortium);
+        show('crow-estate', TS.estate);
+        show('crow-funeral', TS.funeral);
+        show('crow-dtreat', dTreat > 0);
         set('cd-consortium', fmt(CONV.consortium));
         set('cd-estate', fmt(CONV.estate));
         set('cd-funeral', fmt(CONV.funeral));
@@ -1879,13 +2109,24 @@
         set('cd-mc-int', fmt(int_));
         renderAp();
 
-        el('comp-death').style.display = 'block';
-        el('comp-injury').style.display = 'none';
-        el('r-apportion-section').style.display = 'block';
+        show('comp-death', true, 'block');
+        show('comp-injury', false);
+        show('r-apportion-section', true, 'block');
         set('comp-section-title', 'Death Compensation Breakdown — Section 166, MV Act 1988');
 
+        Object.assign(rec, {
+          employment: dEmp, monthly_income: dInc, monthly_tax: dTax, dependents: dDeps,
+          future_prospects_pct: Math.round(fp * 100), deduction_pct: Math.round(ded * 1000) / 10,
+          treatment_expenses: dTreat,
+          conv_consortium: TS.consortium ? CONV.consortium : 0, conv_estate: TS.estate ? CONV.estate : 0, conv_funeral: TS.funeral ? CONV.funeral : 0,
+          interest_rate: dIrate, years_pending: dYears,
+          annual_net_income: Math.round(annI), enhanced_income: Math.round(incFP),
+          loss_of_dependency_or_earning: Math.round(lDep),
+          base_amount: Math.round(base), interest_amount: Math.round(int_), total_estimate: Math.round(tot)
+        });
+
       } else { /* INJURY */
-        const iAge = num('i-age');
+        const iAge = age.years;
         const iInc = num('i-income');
         const iTax = num('i-tax');
         const iEmp = el('i-emp').value;
@@ -1897,7 +2138,8 @@
         const att = num('i-attendant');
         const iIrate = num('i-intrate');
         const isTemp = disT === 'temporary';
-        const years = isTemp ? num('i-tempyears') : num('i-years');
+        const incapYears = num('i-tempyears');     /* period of incapacity (temporary disability only) */
+        const years = num('i-years');              /* years pending — drives interest in BOTH cases */
 
         const mult = getM(iAge);
         const fp = getFP(iAge, iEmp);
@@ -1905,7 +2147,7 @@
         const annI = netM * 12;
         const incFP = annI * (1 + fp);
         const effDis = (disP / 100) * (funP / 100);
-        const lossE = isTemp ? incFP * effDis * years : incFP * effDis * mult;
+        const lossE = isTemp ? incFP * effDis * incapYears : incFP * effDis * mult;
         const med = iTreat + pain + att;
         const base = lossE + med;
         const int_ = base * (iIrate / 100) * years;
@@ -1920,12 +2162,12 @@
         set('ci-efflabel', `Disability ${disP}% × Functional ${funP}% = ${(effDis * 100).toFixed(1)}% Effective Earning Loss`);
         set('ci-earningloss', fmt(incFP * effDis));
         set('ci-loanlabel', isTemp
-          ? `× ${years} Year(s) of Incapacity — Temporary Disability`
+          ? `× ${incapYears} Year(s) of Incapacity — Temporary Disability`
           : `× Sarla Verma Multiplier (${mult}) — Permanent Disability [${getSV(iAge).label}]`);
         set('ci-loan', fmt(lossE));
         set('ci-treatment', fmt(iTreat));
         set('ci-pain', fmt(pain));
-        el('ci-row-att').style.display = att > 0 ? '' : 'none';
+        show('ci-row-att', att > 0);
         set('ci-attendant', fmt(att));
         set('ci-intlabel', `Simple Interest @ ${iIrate}% p.a. for ${years} year(s)`);
         set('ci-base', fmt(base));
@@ -1935,10 +2177,21 @@
         set('ci-mc-med', fmt(med));
         set('ci-mc-int', fmt(int_));
 
-        el('comp-death').style.display = 'none';
-        el('comp-injury').style.display = 'block';
-        el('r-apportion-section').style.display = 'none';
+        show('comp-death', false);
+        show('comp-injury', true, 'block');
+        show('r-apportion-section', false);
         set('comp-section-title', 'Injury Compensation Breakdown — S.163-A / S.166, MV Act 1988');
+
+        Object.assign(rec, {
+          employment: iEmp, monthly_income: iInc, monthly_tax: iTax,
+          future_prospects_pct: Math.round(fp * 100),
+          disability_type: disT, disability_pct: disP, functional_pct: funP, incapacity_years: isTemp ? incapYears : '',
+          treatment_expenses: iTreat, pain_suffering: pain, attendant_charges: att,
+          interest_rate: iIrate, years_pending: years,
+          annual_net_income: Math.round(annI), enhanced_income: Math.round(incFP),
+          loss_of_dependency_or_earning: Math.round(lossE),
+          base_amount: Math.round(base), interest_amount: Math.round(int_), total_estimate: Math.round(tot)
+        });
       }
 
       /* ─── E. POPULATE SECTION A (Case Details) ─── */
@@ -1952,7 +2205,7 @@
       set('r-fir', fir || '—');
       set('r-ps', ps || '—');
       set('r-caseno', caseno || '—');
-      set('r-forum', forum);
+      set('r-forum', forum || '—');
 
       /* ─── E2. POPULATE SECTION B (Age Verification) ─── */
       set('r-age-years', age.years);
@@ -1965,14 +2218,14 @@
       set('r-age-group', ageGroup(age.years));
       set('r-multiplier', svRow.m);
       set('r-mult-basis', 'Age group: ' + svRow.label + ' — applied to annual dependency / earning loss amount.');
-      el('r-mchip').style.display = 'inline-flex';
+      show('r-mchip', true, 'inline-flex');
       set('r-mchip-txt', 'Multiplier = ' + svRow.m + ' | ' + svRow.label);
 
       /* ─── F. POPULATE INSURANCE ─── */
       set('r-vehicle', vehicle || '—');
       set('r-insco', insco || '—');
       set('r-polno', polno || '—');
-      set('r-poltype', poltype);
+      set('r-poltype', poltype || '—');
       set('r-polstart', polstart ? fmtDate(polstart) : '—');
       set('r-polend', polend ? fmtDate(polend) : '—');
       set('r-accident2', fmtDate(accStr));
@@ -1980,7 +2233,8 @@
       /* ─── G. SUMMARY ─── */
       const covLabel = covStatus === 'covered' ? 'YES — Policy Was Active' :
         covStatus === 'not-covered' ? 'NO — Policy Was NOT Active' :
-          'Not Verified (Policy Dates Missing)';
+          (hasPolicy && odOnly) ? 'Not Verified — Own-Damage policy only' :
+            'Not Verified (Policy Dates Missing)';
 
       set('s-name', name || '(not provided)');
       set('s-acc-place', `${fmtDate(accStr)}${place ? ' at ' + place : ''}`);
@@ -1989,13 +2243,14 @@
       set('s-covered', covLabel);
       set('s-respondent', insco ? `${insco} (through authorised representative)` : '—');
       set('s-polno', polno || '—');
-      set('s-lim', limSummary || limTitle);
+      set('s-lim', lim.summary || lim.title);
       set('s-total', fmt(totalComp) + ' (indicative estimate)');
 
       /* ─── H. ADVOCATE'S NOTE (includes notes/remarks) ─── */
+      const who = claimtype === 'death' ? 'The deceased' : 'The claimant';
       let advNote = '';
       advNote += `This is a ${claimLabel}. `;
-      advNote += `The claimant/deceased ${name ? '"' + name + '"' : ''} was ${age.years} years, ${age.months} months, and ${age.days} days of age at the time of accident (${fmtDate(accStr)}). `;
+      advNote += `${who}${name ? ' (' + name + ')' : ''} was ${age.years} years, ${age.months} months, and ${age.days} days of age at the time of accident (${fmtDate(accStr)}). `;
       advNote += `As per Sarla Verma v. DTC (2009), the applicable multiplier is ${svRow.m} (age group: ${svRow.label}). `;
       advNote += `The indicative compensation estimate (including interest) is ${fmt(totalComp)}. `;
 
@@ -2003,29 +2258,32 @@
         advNote += `The third-party insurance policy (No. ${polno || 'as mentioned'}) of ${insco || 'the insurer'} was active on the date of accident. The insurer is liable to satisfy the award under S.147, MV Act 1988. `;
       } else if (hasPolicy && covStatus === 'not-covered') {
         advNote += `The third-party insurance policy was NOT active on the date of accident. The registered owner bears primary liability. Legal options against the insurer must be examined carefully. `;
+      } else if (hasPolicy && odOnly) {
+        advNote += `The policy recorded is an Own-Damage policy, which does not cover third-party liability; whether a separate TP policy existed must be verified. `;
       } else {
         advNote += `Insurance policy details are not fully provided — coverage status is pending verification. `;
       }
 
-      if (limSummary) advNote += `Limitation status: ${limSummary}. `;
+      if (lim.summary && lim.summary !== 'Not assessed') advNote += `Limitation status: ${lim.summary}. `;
 
       if (notes && notes.trim()) {
         advNote += `\n\nAdditional Remarks: ${notes.trim()}`;
       }
       set('adv-note', advNote);
 
-      /* ─── I. PRINT HEADER META ─── */
+      /* ─── I. PRINT HEADER META (local date — toISOString() is UTC and shows yesterday before 5:30 am IST) ─── */
       const today2 = new Date();
-      const todayStr = today2.toISOString().split('T')[0];
+      const todayStr = ymd(today2);
       set('ph-date', fmtDate(todayStr));
       set('ph-claimtype', claimLabel);
       set('ph-caseno', caseno || '—');
-      set('ph-forum', forum);
+      set('ph-forum', forum || '—');
       set('r-report-date', fmtDate(todayStr));
       set('copy-year', today2.getFullYear());
 
-      /* ─── SHOW REPORT ─── */
+      /* ─── SHOW REPORT + FEED GOOGLE SHEET ─── */
       el('rpt').classList.add('show');
+      sendToSheet(rec);
       setTimeout(() => el('rpt').scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
     }
 
