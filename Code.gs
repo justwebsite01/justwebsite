@@ -17,7 +17,7 @@
 
 const SHEET_NAME = 'Estimates';
 const SECRET = 'Asmi@1102';          // must equal SHEETS_TOKEN in the HTML
-const MAX_CELL = 20000;               // truncate very long text
+const MAX_CELL = 2000;               // truncate very long text
 
 // Order here = column order in the sheet. 'received_at' is filled by the server.
 const COLUMNS = [
