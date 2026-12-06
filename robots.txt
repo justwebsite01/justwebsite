@@ -6,6 +6,7 @@ User-agent: *
 Allow: /
 Disallow: /cgi-bin/
 Disallow: /private/
+Disallow: /screw-driver/
 
 # Sitemap location
 Sitemap: https://www.dhendeassociates.com/sitemap.xml
@@ -27,6 +28,7 @@ User-agent: Amazonbot
 User-agent: cohere-ai
 Disallow: /cgi-bin/
 Disallow: /private/
+Disallow: /screw-driver/
 Allow: /
 
 # Search crawlers used by AI assistants and other discovery systems
@@ -35,12 +37,14 @@ User-agent: Bingbot
 User-agent: Applebot
 Disallow: /cgi-bin/
 Disallow: /private/
+Disallow: /screw-driver/
 Allow: /
 
 # Retain legacy Anthropic crawler name for compatibility
 User-agent: Claude-Web
 Disallow: /cgi-bin/
 Disallow: /private/
+Disallow: /screw-driver/
 Allow: /
 
 # AI-readable site overview and content index
