@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BookScan">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>BookScan Pro</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:#000;color:#fff;font-family:-apple-system,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+  video,#ov{position:fixed;inset:0;width:100%;height:100%}
+  video{object-fit:contain;background:#000}
+  #top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;background:linear-gradient(#000a,#0000);font-size:15px;line-height:1.35;z-index:3}
+  #top b{font-size:17px}
+  #bar{position:fixed;left:0;right:0;bottom:0;padding:10px 10px calc(env(safe-area-inset-bottom) + 10px);background:linear-gradient(#0000,#000c 40%);z-index:3}
+  #prog{height:5px;border-radius:3px;background:#fff3;margin:0 4px 10px;overflow:hidden}
+  #prog i{display:block;height:100%;width:0;background:#34c759}
+  .row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+  button{font:600 14px -apple-system,system-ui,sans-serif;color:#fff;background:#ffffff26;border:0;border-radius:12px;padding:11px 12px;min-width:68px}
+  button.on{background:#0a84ff}
+  button:active{opacity:.6}
+  #shot{width:72px;height:72px;border-radius:50%;background:#fff;border:5px solid #fff5;background-clip:padding-box;padding:0;min-width:0}
+  #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s;z-index:4}
+  #start,#done{position:fixed;inset:0;z-index:10;background:#111;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px calc(env(safe-area-inset-right) + 28px) 28px 28px}
+  #done{display:none;z-index:11;background:#111e}
+  h1{margin:0;font-size:28px} p{margin:0;color:#aaa;font-size:14px;line-height:1.45}
+  input{font:17px -apple-system,system-ui;padding:14px;border-radius:12px;border:0;background:#2a2a2c;color:#fff;width:100%}
+  .big{background:#0a84ff;font-size:18px;padding:16px;border-radius:14px}
+  a.big{display:block;text-align:center;color:#fff;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<video id="v" playsinline muted autoplay></video>
+<canvas id="ov"></canvas>
+<div id="flash"></div>
+
+<div id="top"><b id="pages">Pages: 0</b><br><span id="msg">Starting…</span></div>
+<div id="bar">
+  <div id="prog"><i id="progi"></i></div>
+  <div class="row" style="margin-bottom:10px">
+    <button id="bMode">Cover</button>
+    <button id="bOut">Colour</button>
+    <button id="bAuto" class="on">Auto ON</button>
+    <button id="bLock">Lock frame</button>
+  </div>
+  <div class="row">
+    <button id="bUndo">Undo</button>
+    <button id="shot" aria-label="Capture"></button>
+    <button id="bPdf">Make PDF</button>
+    <button id="bRtl">L→R</button>
+  </div>
+</div>
+
+<div id="start">
+  <h1>BookScan Pro</h1>
+  <p>Mount the iPhone above the book (landscape), on a dark background. Pages are captured automatically when you stop moving.</p>
+  <input id="name" value="My Book" autocomplete="off" placeholder="Book name">
+  <button class="big" id="bNew">Start new book</button>
+  <button class="big" id="bResume" style="display:none;background:#2a2a2c"></button>
+  <p id="startNote"></p>
+</div>
+
+<div id="done">
+  <h1>PDF ready</h1>
+  <p id="doneInfo"></p>
+  <a class="big" id="pdfLink" download="book.pdf" target="_blank">Open / save PDF</a>
+  <button class="big" id="bClose" style="background:#2a2a2c">Back to scanning</button>
+</div>
+
+<script src="core.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const video = $('v'), ov = $('ov'), octx = ov.getContext('2d');
+const sc = document.createElement('canvas'), sctx = sc.getContext('2d', { willReadFrequently: true });
+const fc = document.createElement('canvas'), fctx = fc.getContext('2d', { willReadFrequently: true });
+
+const S = { auto: true, layout: 'single', mode: 'color', rtl: false, locked: null, next: 1, pending: 0,
+  name: 'Book', captures: [], cancelled: new Set(), meta: {}, armed: true, stableSince: 0, hist: [],
+  prevG: null, quad: null, flashUntil: 0, note: '', capCounter: 0 };
+const SETTLE = 800, MOTION = 2.0, STABLE_TOL = 0.012;
+
+/* ---------- storage (IndexedDB) so nothing is lost if Safari reloads ---------- */
+let db;
+function idb() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('bookscan', 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore('pages', { keyPath: 'n' }); r.result.createObjectStore('meta'); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+const tx = (store, mode, fn) => new Promise((res, rej) => {
+  const t = db.transaction(store, mode), s = t.objectStore(store), r = fn(s);
+  t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error);
+});
+const putPage = rec => tx('pages', 'readwrite', s => s.put(rec));
+const getPage = n => tx('pages', 'readonly', s => s.get(n));
+const delPage = n => tx('pages', 'readwrite', s => s.delete(n));
+const allPages = () => tx('pages', 'readonly', s => s.getAll());
+const clearAll = () => tx('pages', 'readwrite', s => s.clear());
+const setMeta = (k, v) => tx('meta', 'readwrite', s => s.put(v, k));
+const getMeta = k => tx('meta', 'readonly', s => s.get(k));
+
+/* ---------- worker ---------- */
+const worker = new Worker('worker.js');
+worker.onmessage = async e => {
+  const { capId, nums, pages } = e.data;
+  for (let i = 0; i < pages.length; i++) {
+    if (S.cancelled.has(capId)) break;
+    const p = pages[i], c = document.createElement('canvas');
+    c.width = p.w; c.height = p.h;
+    c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(p.buffer), p.w, p.h), 0, 0);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.9));
+    if (S.cancelled.has(capId)) break;
+    await putPage({ n: nums[i], blob, w: p.w, h: p.h });
+    S.meta[nums[i]] = { w: p.w, h: p.h };
+  }
+  S.pending--;
+};
+
+/* ---------- camera ---------- */
+async function startCamera() {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: {
+    facingMode: { ideal: 'environment' }, width: { ideal: 3840 }, height: { ideal: 2160 }, frameRate: { ideal: 30 } } });
+  video.srcObject = stream; await video.play();
+  try { if (navigator.wakeLock) await navigator.wakeLock.request('screen'); } catch (e) {}
+  document.addEventListener('visibilitychange', async () => {
+    if (!document.hidden) { try { await navigator.wakeLock.request('screen'); } catch (e) {} }
+  });
+}
+
+let actx;
+function beep() {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.frequency.value = 1300; g.gain.value = 0.12; o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + 0.07);
+  } catch (e) {}
+}
+
+/* ---------- capture ---------- */
+function capture() {
+  if (!S.quad || !video.videoWidth) return false;
+  const vw = video.videoWidth, vh = video.videoHeight;
+  fc.width = vw; fc.height = vh; fctx.drawImage(video, 0, 0);
+  const img = fctx.getImageData(0, 0, vw, vh);
+  const nums = S.layout === 'spread' ? [S.next, S.next + 1] : [S.next];
+  S.next += nums.length;
+  const capId = ++S.capCounter;
+  S.captures.push({ capId, nums });
+  S.pending++;
+  setMeta('state', { name: S.name, next: S.next });
+  worker.postMessage({ capId, nums, w: vw, h: vh, buffer: img.data.buffer,
+    quad: S.quad.map(p => [p[0] * vw, p[1] * vh]), layout: S.layout, mode: S.mode, rtl: S.rtl }, [img.data.buffer]);
+  S.flashUntil = performance.now() + 250; $('flash').style.opacity = 0.6;
+  setTimeout(() => $('flash').style.opacity = 0, 120);
+  S.note = 'Captured page' + (nums.length > 1 ? 's ' + nums.join('–') : ' ' + nums[0]);
+  beep(); return true;
+}
+
+async function undo() {
+  const c = S.captures.pop(); if (!c) return;
+  S.cancelled.add(c.capId);
+  for (const n of c.nums) { delete S.meta[n]; await delPage(n); }
+  S.next = c.nums[0]; setMeta('state', { name: S.name, next: S.next });
+  S.note = 'Undid last capture';
+}
+
+/* ---------- PDF ---------- */
+async function makePdf() {
+  S.note = 'Building PDF…';
+  while (S.pending > 0) await new Promise(r => setTimeout(r, 150));
+  const recs = (await allPages()).sort((a, b) => a.n - b.n);
+  if (!recs.length) { S.note = 'No pages yet'; return; }
+  const parts = BookCore.buildPdf(recs.map(r => ({ jpeg: r.blob, w: r.w, h: r.h })), 300);
+  const blob = new Blob(parts, { type: 'application/pdf' });
+  const fname = (S.name || 'Book').replace(/[^\w\- ]+/g, '') + '.pdf';
+  const file = new File([blob], fname, { type: 'application/pdf' });
+  S.note = 'PDF ready (' + recs.length + ' pages)';
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: S.name }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const url = URL.createObjectURL(blob), a = $('pdfLink');
+  a.href = url; a.download = fname;
+  $('doneInfo').textContent = recs.length + ' pages · ' + (blob.size / 1048576).toFixed(1) + ' MB';
+  $('done').style.display = 'flex';
+}
+
+/* ---------- analysis loop ---------- */
+let last = 0;
+function tick(ts) {
+  requestAnimationFrame(tick);
+  if (ts - last < 100 || !video.videoWidth) return;
+  last = ts;
+  const vw = video.videoWidth, vh = video.videoHeight, aw = 320, ah = Math.round(aw * vh / vw);
+  sc.width = aw; sc.height = ah; sctx.drawImage(video, 0, 0, aw, ah);
+  const img = sctx.getImageData(0, 0, aw, ah);
+
+  const g = BookCore.boxBlur(BookCore.toGray(img), aw, ah, 2);
+  let motion = 0;
+  if (S.prevG && S.prevG.length === g.length) { let s = 0, c = 0; for (let i = 0; i < g.length; i += 3) { s += Math.abs(g[i] - S.prevG[i]); c++; } motion = s / c; }
+  S.prevG = g;
+
+  let qn = null;
+  if (S.locked) qn = S.locked;
+  else { const q = BookCore.detectQuad(img); if (q) qn = q.map(p => [p[0] / aw, p[1] / ah]); }
+  S.quad = qn;
+
+  let geomOk = false;
+  if (qn) {
+    S.hist.push(qn); if (S.hist.length > 6) S.hist.shift();
+    if (S.locked) geomOk = true;
+    else if (S.hist.length === 6) {
+      let dev = 0;
+      for (let k = 0; k < 4; k++) {
+        const mx = S.hist.reduce((a, q) => a + q[k][0], 0) / 6, my = S.hist.reduce((a, q) => a + q[k][1], 0) / 6;
+        for (const q of S.hist) dev = Math.max(dev, Math.hypot(q[k][0] - mx, q[k][1] - my));
+      }
+      geomOk = dev < STABLE_TOL;
+    }
+  } else S.hist = [];
+
+  const now = performance.now();
+  if (motion > MOTION) S.armed = true;
+  const moving = motion > MOTION || !geomOk;
+  if (moving) S.stableSince = 0; else if (!S.stableSince) S.stableSince = now;
+
+  let frac = 0;
+  if (S.stableSince && S.auto && S.armed) {
+    frac = Math.min(1, (now - S.stableSince) / SETTLE);
+    if (frac >= 1 && S.pending < 3 && capture()) { S.armed = false; S.stableSince = 0; frac = 0; }
+  }
+  $('progi').style.width = (frac * 100) + '%';
+  $('pages').textContent = 'Pages: ' + (S.next - 1) + (S.pending ? '  (processing ' + S.pending + ')' : '');
+  $('msg').textContent = !qn ? 'Looking for the book… use a dark background'
+    : (now < S.flashUntil + 1500 && S.note.startsWith('Cap')) ? S.note
+    : moving ? 'Hold still…' : (S.auto ? (S.armed ? 'Capturing…' : 'Turn the page') : 'Auto is off – tap the button');
+  draw(qn, geomOk && !moving, vw, vh);
+}
+
+function draw(qn, ok, vw, vh) {
+  const W = ov.clientWidth, H = ov.clientHeight;
+  if (ov.width !== W || ov.height !== H) { ov.width = W; ov.height = H; }
+  octx.clearRect(0, 0, W, H);
+  if (!qn) return;
+  const s = Math.min(W / vw, H / vh), ox = (W - vw * s) / 2, oy = (H - vh * s) / 2;
+  const pt = p => [ox + p[0] * vw * s, oy + p[1] * vh * s];
+  octx.lineWidth = 4; octx.lineJoin = 'round';
+  octx.strokeStyle = S.locked ? '#ff9f0a' : ok ? '#34c759' : '#ffd60a';
+  octx.beginPath(); qn.forEach((p, i) => { const [x, y] = pt(p); i ? octx.lineTo(x, y) : octx.moveTo(x, y); });
+  octx.closePath(); octx.stroke();
+  if (S.layout === 'spread') {
+    const a = pt([(qn[0][0] + qn[1][0]) / 2, (qn[0][1] + qn[1][1]) / 2]), b = pt([(qn[3][0] + qn[2][0]) / 2, (qn[3][1] + qn[2][1]) / 2]);
+    octx.lineWidth = 2; octx.beginPath(); octx.moveTo(...a); octx.lineTo(...b); octx.stroke();
+  }
+}
+
+/* ---------- buttons ---------- */
+$('shot').onclick = () => { S.armed = false; capture(); };
+$('bAuto').onclick = e => { S.auto = !S.auto; e.target.textContent = S.auto ? 'Auto ON' : 'Auto OFF'; e.target.classList.toggle('on', S.auto); };
+$('bMode').onclick = e => { S.layout = S.layout === 'single' ? 'spread' : 'single'; e.target.textContent = S.layout === 'single' ? 'Cover' : 'Spread'; e.target.classList.toggle('on', S.layout === 'spread'); };
+$('bOut').onclick = e => { const m = ['color', 'gray', 'bw'], n = ['Colour', 'Grey', 'B&W']; const i = (m.indexOf(S.mode) + 1) % 3; S.mode = m[i]; e.target.textContent = n[i]; };
+$('bLock').onclick = e => { S.locked = S.locked ? null : (S.quad ? S.quad.map(p => p.slice()) : null); e.target.classList.toggle('on', !!S.locked); e.target.textContent = S.locked ? 'Unlock' : 'Lock frame'; };
+$('bRtl').onclick = e => { S.rtl = !S.rtl; e.target.textContent = S.rtl ? 'R→L' : 'L→R'; };
+$('bUndo').onclick = undo;
+$('bPdf').onclick = makePdf;
+$('bClose').onclick = () => $('done').style.display = 'none';
+
+/* ---------- start ---------- */
+async function begin() {
+  S.name = $('name').value.trim() || 'Book';
+  await setMeta('state', { name: S.name, next: S.next });
+  try { await startCamera(); }
+  catch (e) { $('startNote').textContent = 'Camera blocked: allow camera access for this site in Safari settings. (' + e.name + ')'; return; }
+  $('start').style.display = 'none';
+  S.note = ''; requestAnimationFrame(tick);
+  setTimeout(() => { $('msg').dataset.res = video.videoWidth + '×' + video.videoHeight; }, 500);
+}
+(async () => {
+  db = await idb();
+  const st = await getMeta('state'), recs = await allPages();
+  if (st && recs.length) {
+    $('bResume').style.display = 'block';
+    $('bResume').textContent = 'Continue “' + st.name + '” (' + recs.length + ' pages)';
+    $('name').value = st.name;
+    $('bResume').onclick = async () => { recs.forEach(r => S.meta[r.n] = { w: r.w, h: r.h }); S.next = Math.max(...recs.map(r => r.n)) + 1; await begin(); };
+  }
+  $('bNew').onclick = async () => { await clearAll(); S.next = 1; await begin(); };
+})();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
