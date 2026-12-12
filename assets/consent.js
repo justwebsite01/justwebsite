@@ -14,7 +14,7 @@
   window.gtag('consent', 'default', defaults);
   try { choice = window.localStorage.getItem(key) || ''; } catch (error) {}
   window.daAnalyticsAllowed = choice === 'accept';
-  function applyConsent(value) {
+  function applyConsent(value, announce) {
     try {
       window.daAnalyticsAllowed = value === 'accept';
       window.gtag('consent', 'update', {
@@ -23,7 +23,7 @@
         ad_user_data: 'denied',
         ad_personalization: 'denied'
       });
-      if (value === 'accept') {
+      if (value === 'accept' && announce) {
         window.dataLayer.push({
           event: 'consent_granted',
           page_type: location.pathname === '/' || /\/index\.html?$/.test(location.pathname) ? 'home' : 'other',
@@ -70,7 +70,7 @@
     function choose(value) {
       choice = value;
       try { window.localStorage.setItem(key, value); } catch (error) {}
-      applyConsent(value);
+      applyConsent(value, true);
       banner.hidden = true;
     }
     accept.addEventListener('click', function () { choose('accept'); });
