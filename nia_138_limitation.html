@@ -429,6 +429,37 @@ td.td-warn{color:#C2706F;font-weight:600}td.td-acc{color:#B8894A;font-weight:700
 }
 </style>
   <link rel="stylesheet" href="site-consistency.css">
+
+  <style id="print-fix">
+  .print-head,.print-foot{display:none}
+  @page{size:A4;margin:12mm 12mm 16mm 12mm;@bottom-right{content:'Page ' counter(page) ' of ' counter(pages);font:600 8px 'DM Sans',sans-serif;color:#5438A0}@bottom-left{content:'Dhende Associates | Section 138 NI Act Limitation Report';font:8px 'DM Sans',sans-serif;color:#7A6D9A}}
+  @media print{
+    html,body{background:#fff!important;padding:0!important;min-height:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:11px}
+    *{animation:none!important;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #navbar,.wa-float,.hamburger,.tabs,.no-print,.btn-row,.navigation-buttons,.hdr-ico,.ftr,section,.print-foot+div,.tab-pane>.card{display:none!important}
+    .wrap{max-width:none!important;margin:0!important}
+    .tab-pane{display:none!important}.tab-pane.active{display:block!important}
+    .print-head{display:flex!important;align-items:center;gap:10px;background:#1A0D3B;color:#fff;padding:8px 12px;border-bottom:3px solid #C9A84C;margin-bottom:8px}
+    .print-head img{width:34px;height:34px;border-radius:6px}
+    .print-head b{font-family:'Cormorant Garamond',serif;font-size:17px;display:block;line-height:1.1}
+    .print-head small{font-family:'DM Sans',sans-serif;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#B8A4E5}
+    .print-head .ph-r{margin-left:auto;text-align:right;font-family:'DM Sans',sans-serif;font-size:9px;color:#E8C97A;line-height:1.5}
+    .print-foot{display:block!important;margin-top:10px;border-top:2px solid #C9A84C;padding-top:5px;font-family:'DM Sans',sans-serif;font-size:7.5px;color:#7A6D9A;line-height:1.5;background:#fff}
+    .hdr{padding:12px 16px!important;margin-bottom:8px!important;border-radius:10px!important}
+    .hdr-ttl{font-size:18px!important}
+    .pills{margin-bottom:8px!important}.pill{padding:3px 9px!important;font-size:9px!important}
+    .banner,.lim-card,.case-bar,.fee-card,.step-wrap,.action-card,.chip,.tb-item,.sum-card,.timeline-bar,.disc,.final-body,tr{break-inside:avoid;page-break-inside:avoid}
+    .sum-card,.timeline-bar,.case-bar,.fee-card,.banner{margin-bottom:8px!important}
+    .action-grid{grid-template-columns:1fr 1fr!important}
+    .countdown-row .chip{min-width:0!important}
+    .step-conn{display:flex!important}
+    th,td{padding:5px 8px!important;font-size:10px!important}
+    .disc{font-size:9px!important}
+    .step-body{padding:9px 14px!important}.step-wrap{margin-bottom:5px!important}.s-date{font-size:15px!important}.s-detail,.s-limit{font-size:10px!important}
+    .banner{padding:10px 16px!important}.lim-bd{padding:10px 16px!important}.lim-it{padding:8px 12px!important}.sum-card{padding:12px!important}
+    a{color:inherit!important;text-decoration:none!important}
+  }
+  </style>
   <meta name="keywords" content="Section 138 NI Act, cheque bounce case, negotiable instruments limitation, NI Act limitation calculator, legal notice timeline, complaint filing deadline, dishonored cheque, cheque bounce lawyer Pune, Section 138 calculator, recovery of cheque amount, advocate for cheque bounce cases, Pune criminal lawyer, Maharashtra NI Act expert, affordable legal services Pune, best legal services Pune, trusted advocate Pune">
 
 
@@ -479,6 +510,8 @@ td.td-warn{color:#C2706F;font-weight:600}td.td-acc{color:#B8894A;font-weight:700
 
 <!-- End Google Tag Manager (noscript) -->
 <div class="wrap">
+<div class="print-head"><img src="favicon.png" alt=""><div><b>Dhende Associates</b><small>Advocates &amp; Notary Public &middot; Pune</small></div><div class="ph-r">Section 138 NI Act &mdash; Limitation Report<br>Generated: <span id="phDate"></span></div></div>
+
 
 <!-- Breadcrumb Navigation UI -->
 <div style="background: linear-gradient(135deg, rgba(60,16,113,0.03) 0%, rgba(201,168,76,0.02) 100%); padding: 1rem 1.5rem; margin-bottom: 1rem; border-radius: 6px; border-left: 3px solid #c9a84c;">
@@ -514,7 +547,7 @@ td.td-warn{color:#C2706F;font-weight:600}td.td-acc{color:#B8894A;font-weight:700
   <div class="pill"><div class="pdot" style="background:#6B8FBF"></div><span class="plbl">Cheque Validity</span><span class="pval" style="color:#6B8FBF">3 Months</span></div>
   <div class="pill"><div class="pdot" style="background:#C2706F"></div><span class="plbl">Notice After Dishonour</span><span class="pval" style="color:#C2706F">Within 30 Days</span></div>
   <div class="pill"><div class="pdot" style="background:#5E9E7E"></div><span class="plbl">Payment Window</span><span class="pval" style="color:#5E9E7E">15 Days</span></div>
-  <div class="pill"><div class="pdot" style="background:#8F7BBF"></div><span class="plbl">Complaint Deadline</span><span class="pval" style="color:#8F7BBF">30 Days after expiry</span></div>
+  <div class="pill"><div class="pdot" style="background:#8F7BBF"></div><span class="plbl">Complaint Deadline</span><span class="pval" style="color:#8F7BBF">1 Month from cause of action</span></div>
   <div class="pill"><div class="pdot" style="background:#B8894A"></div><span class="plbl">Court Fee</span><span class="pval" style="color:#B8894A">2% of Amount</span></div>
 </div>
 
@@ -552,7 +585,7 @@ td.td-warn{color:#C2706F;font-weight:600}td.td-acc{color:#B8894A;font-weight:700
   <div class="g2">
     <div class="fw"><label for="chequeDate">① Cheque Date *</label><input type="date" id="chequeDate"/><div class="hint" id="h-chequeDate">Date printed on the cheque</div></div>
     <div class="fw"><label for="presentationDate">② Date of Presentation to Bank *</label><input type="date" id="presentationDate"/><div class="hint" id="h-presentationDate">Must be within 3 months of cheque date</div></div>
-    <div class="fw"><label for="dishonourDate">③ Date of Memo of Dishonour *</label><input type="date" id="dishonourDate"/><div class="hint" id="h-dishonourDate">Date on the bank's return / dishonour memo</div></div>
+    <div class="fw"><label for="dishonourDate">③ Date of Memo of Dishonour *</label><input type="date" id="dishonourDate"/><div class="hint" id="h-dishonourDate">Date of bank return memo; if the bank intimation reached you later, use that date (proviso b)</div></div>
     <div class="fw"><label for="noticeDate">④ Date of Legal Demand Notice Issued *</label><input type="date" id="noticeDate"/><div class="hint" id="h-noticeDate">Must be within 30 days of dishonour memo</div></div>
     <div class="fw s2"><label for="deliveryDate">⑤ Date of Notice Delivery / Service *</label><input type="date" id="deliveryDate"/><div class="hint" id="h-deliveryDate">Date on which the accused received the notice</div></div>
   </div>
@@ -654,6 +687,7 @@ td.td-warn{color:#C2706F;font-weight:600}td.td-acc{color:#B8894A;font-weight:700
 
 </div><!-- .wrap -->
 
+<div class="print-foot">Dhende Associates &middot; Office No. 1, First Floor, MHADA Commercial Complex, Gokhalenagar, Pune &ndash; 411016 &middot; +91 81491 35283 &middot; ajinkya.dhende@gmail.com &middot; dhendeassociates.com<br>Informational only; not legal advice. Dates depend on service evidence and applicable rules of computation. Confirm with an advocate.</div>
 <!-- FOOTER -->
 <div class="wrap">
   <div class="ftr">
@@ -678,7 +712,7 @@ td.td-warn{color:#C2706F;font-weight:600}td.td-acc{color:#B8894A;font-weight:700
    UTILS
 ══════════════════════════════ */
 function addD(d,n){var r=new Date(d);r.setDate(r.getDate()+n);return r}
-function addM(d,n){var r=new Date(d);r.setMonth(r.getMonth()+n);return r}
+function addM(d,n){var r=new Date(d.getFullYear(),d.getMonth()+n,1);var last=new Date(r.getFullYear(),r.getMonth()+1,0).getDate();r.setDate(Math.min(d.getDate(),last));return r}
 function fmtL(d){return d.toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})}
 function fmtS(d){return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}
 function fmtDay(d){return d.toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short'})}
@@ -720,7 +754,7 @@ function onChequeNum(inp){
   else if(v.length<6){inp.className='ef';h.textContent='⚠ Too short — '+v.length+' of 6 digits entered';h.className='hint e'}
   else{inp.className='okf';h.textContent='✓ Valid 6-digit cheque number';h.className='hint ok'}
 }
-var DHINTS={chequeDate:'Date printed on the cheque',presentationDate:'Must be within 3 months of cheque date',dishonourDate:"Date on the bank's return / dishonour memo",noticeDate:'Must be within 30 days of dishonour memo',deliveryDate:'Date on which the accused received the notice'};
+var DHINTS={chequeDate:'Date printed on the cheque',presentationDate:'Must be within 3 months of cheque date',dishonourDate:"Date of bank return memo; if the bank intimation reached you later, use that date (proviso b)",noticeDate:'Must be within 30 days of dishonour memo',deliveryDate:'Date on which the accused received the notice'};
 function setH(id,msg,e){var h=document.getElementById('h-'+id),i=document.getElementById(id);if(!h||!i)return;h.textContent=msg;h.className=e?'hint e':'hint';i.className=e?'ef':''}
 function clrH(){Object.keys(DHINTS).forEach(function(k){setH(k,DHINTS[k],false)})}
 
@@ -747,7 +781,7 @@ function doCalc(){
   if(!ok)return;
 
   var cd=parseD(cdV),pd=parseD(pdV),dd=parseD(ddV),nd=parseD(ndV),dvd=parseD(dvV);
-  var vEnd=addM(cd,3),nDL=addD(dd,30),ppE=addD(dvd,15),cDL=addD(ppE,30);
+  var vEnd=addM(cd,3),nDL=addD(dd,30),ppE=addD(dvd,15),cDL=addM(addD(ppE,1),1);
   var presOk=(pd<=vEnd),noticeOk=(nd<=nDL),now=today(),cOpen=(now<=cDL);
   var dLeft=Math.ceil((cDL-now)/864e5);
 
@@ -755,9 +789,9 @@ function doCalc(){
   if(!noticeOk)setH('noticeDate','⚠ Notice AFTER 30-day window — deadline was '+fmtS(nDL),true);
 
   var breaches=[];
-  if(!presOk)breaches.push({icon:'📅',title:'Cheque Presentation — Limitation Breached',desc:'Cheque presented on <strong>'+fmtS(pd)+'</strong> after 3-month validity that expired <strong>'+fmtS(vEnd)+'</strong>. Section 138 proviso (a) requires presentation within 3 months. This may render the complaint non-maintainable.'});
+  if(!presOk)breaches.push({icon:'📅',title:'Cheque Presentation — Limitation Breached',desc:'Cheque presented on <strong>'+fmtS(pd)+'</strong> after 3-month validity that expired <strong>'+fmtS(vEnd)+'</strong>. Section 138 proviso (a) requires presentation within six months or the cheque validity, whichever is earlier, which is effectively three months for cheques dated on or after 1 April 2012 (RBI). This may render the complaint non-maintainable.'});
   if(!noticeOk)breaches.push({icon:'📬',title:'Legal Demand Notice — Limitation Breached',desc:'Notice issued <strong>'+fmtS(nd)+'</strong> after the 30-day window from dishonour date <strong>'+fmtS(dd)+'</strong>. Deadline was <strong>'+fmtS(nDL)+'</strong>. Section 138 proviso (b) mandates notice within 30 days.'});
-  if(!cOpen)breaches.push({icon:'⚖️',title:'Complaint Filing — Limitation Period Expired',desc:'The 30-day complaint window expired on <strong>'+fmtS(cDL)+'</strong>. The matter cannot be filed as of right under Section 142. Condonation of delay under Section 142(b) may be sought showing sufficient cause.'});
+  if(!cOpen)breaches.push({icon:'⚖️',title:'Complaint Filing — Limitation Period Expired',desc:'The one-month complaint window (Section 142(1)(b)) expired on <strong>'+fmtS(cDL)+'</strong>. The matter cannot be filed as of right under Section 142. The court may take cognizance after the period under the proviso to Section 142(1)(b) if sufficient cause is shown.'});
   var barred=breaches.length>0;
 
   document.getElementById('results').style.display='block';
@@ -773,7 +807,7 @@ function doCalc(){
   if(barred){
     lw.style.display='block';
     var items=breaches.map(function(b){return '<div class="lim-it"><div class="lim-ico">'+b.icon+'</div><div><div class="lim-ttl">'+b.title+'</div><div class="lim-dsc">'+b.desc+'</div></div></div>'}).join('');
-    lw.innerHTML='<div class="lim-card"><div class="lim-hd"><div class="lim-hd-ico">⚠️</div><div><div class="lim-hd-ttl">CAUTION — Matter Appears Out of Limitation</div><div class="lim-hd-sub">'+breaches.length+' limitation breach'+(breaches.length>1?'es':'')+' detected under Section 138 NI Act</div></div></div><div class="lim-bd"><div class="lim-cnt">Breach Details ('+breaches.length+')</div>'+items+'</div><div class="lim-ft"><strong>Important:</strong> These breaches may render the complaint legally non-maintainable or time-barred. Courts may dismiss such complaints at the threshold. In cases of unavoidable delay, condonation may be sought under <strong>Section 142(b)</strong>. It is strongly advised to <strong>consult a qualified advocate</strong> before proceeding.</div></div>';
+    lw.innerHTML='<div class="lim-card"><div class="lim-hd"><div class="lim-hd-ico">⚠️</div><div><div class="lim-hd-ttl">CAUTION — Matter Appears Out of Limitation</div><div class="lim-hd-sub">'+breaches.length+' limitation breach'+(breaches.length>1?'es':'')+' detected under Section 138 NI Act</div></div></div><div class="lim-bd"><div class="lim-cnt">Breach Details ('+breaches.length+')</div>'+items+'</div><div class="lim-ft"><strong>Important:</strong> These breaches may render the complaint legally non-maintainable or time-barred. Courts may dismiss such complaints at the threshold. In cases of unavoidable delay, condonation may be sought under the <strong>proviso to Section 142(1)(b)</strong>. It is strongly advised to <strong>consult a qualified advocate</strong> before proceeding.</div></div>';
   }else{lw.style.display='none';lw.innerHTML=''}
 
   /* case bar */
@@ -855,10 +889,10 @@ function doPlan(){
   /* Worst-case: notice issued on Day 30 & delivered same day → payment period Day 31-45 */
   var ppStart_early= addD(dd,1);              /* Earliest payment period start (notice Day 1 + delivery) */
   var ppStart_late = addD(noticeDL,1);        /* Latest payment period start  (notice Day 30 + delivery) */
-  var ppEnd_early  = addD(ppStart_early,15);  /* Earliest payment period end  */
-  var ppEnd_late   = addD(ppStart_late,15);   /* Latest payment period end    */
+  var ppEnd_early  = addD(dd,15);  /* Earliest payment period end  */
+  var ppEnd_late   = addD(noticeDL,15);   /* Latest payment period end    */
   var complaint_earliest = addD(ppEnd_early,1);  /* Earliest complaint date  */
-  var complaint_latest   = addD(ppEnd_late,30);  /* Absolute last complaint date */
+  var complaint_latest   = addM(addD(ppEnd_late,1),1);  /* Absolute last complaint date */
 
   /* ── ACTIONS array ── */
   var ACTIONS=[
@@ -893,7 +927,7 @@ function doPlan(){
     {
       num:'04',icon:'⚖️',title:'File Complaint before Magistrate',
       color:'#8F7BBF',bg:'#F0EDFB',bdr:'#D6CEEE',lineColor:'#D6CEEE',
-      rule:'If the accused fails to pay within 15 days of notice receipt, you must file a complaint before the Judicial Magistrate within 30 days after the 15-day payment period expires.',
+      rule:'If the accused fails to pay within 15 days of notice receipt, you must file a complaint before the Judicial Magistrate within one month from the day after the 15-day payment period expires (Section 142(1)(b)).',
       from:complaint_earliest, to:complaint_latest,
       fromLbl:'Earliest filing date',toLbl:'ABSOLUTE LAST DATE to file',
       daysLeft:daysBetween(now,complaint_latest),
@@ -998,6 +1032,12 @@ function doPlan(){
 
   document.getElementById('planResults').scrollIntoView({behavior:'smooth'});
 }
+
+/* ── PRINT HELPERS ── */
+(function(){var t0=document.title;
+ window.addEventListener('beforeprint',function(){document.getElementById('phDate').textContent=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});document.title='Section 138 NI Act - Limitation Report'});
+ window.addEventListener('afterprint',function(){document.title=t0});
+ var r=document.getElementById('results');if(r)r.style.display='none';})();
 </script>
 
 <!-- RELATED SERVICES & INTERNAL LINKING -->
