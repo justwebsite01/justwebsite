@@ -63,7 +63,7 @@
     banner.setAttribute('aria-label', 'Analytics cookie settings');
     banner.setAttribute('aria-live', 'polite');
     banner.hidden = true;
-    banner.innerHTML = '<p>We use analytics cookies to improve this site.</p><div id="da-consent-actions"><button type="button" id="da-consent-accept">Accept</button><button type="button" id="da-consent-decline">Decline</button></div>';
+    banner.innerHTML = '<p>We use cookies to improve this site.</p><div id="da-consent-actions"><button type="button" id="da-consent-accept">Accept</button><button type="button" id="da-consent-decline">Decline</button></div>';
     document.body.appendChild(banner);
     var accept = banner.querySelector('#da-consent-accept');
     var decline = banner.querySelector('#da-consent-decline');
