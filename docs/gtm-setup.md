@@ -7,8 +7,6 @@ The site sets Consent Mode v2 defaults before the GTM container runs. Analytics
 is denied until the visitor chooses **Accept**. Advertising consent remains
 denied. `consent_granted` is a bootstrap-only data-layer event used to initialize
 the Google tag after a fresh acceptance; do not create a GA4 event tag for it.
-When an earlier acceptance is stored, the site applies it before GTM loads, so
-the Initialization trigger initializes the Google tag without a second event.
 
 ## 1. Create variables
 
@@ -71,8 +69,8 @@ Also create one supplemental trigger for initializing GA4 after consent:
 3. Name it `CE - consent_granted` and **Save**.
 
 This trigger is used only by the Google tag. The site pushes it after the
-visitor accepts during the current page view. A previously saved acceptance is
-applied before GTM loads and is handled by the Initialization trigger instead.
+visitor accepts, including when a previously saved acceptance is applied during
+page load.
 
 ## 3. Create the Google tag
 
@@ -161,11 +159,6 @@ also the selected language.
    Turn off **Google signals data collection**.
 5. Open **Admin** → **Data collection and modification** → **Data retention**.
    Set event data retention to **14 months** and save.
-6. In **Admin** → **Data streams**, open the web stream → **Enhanced
-   measurement**. Turn off automatic page views, scrolls, outbound clicks, and
-   form interactions (and other Enhanced Measurement events not explicitly
-   required). The site sends its own scroll/outbound events; disabling
-   automatic collection avoids duplicates and URL/query-string collection.
 
 ## 7. QA checklist
 
@@ -176,9 +169,6 @@ also the selected language.
       expected parameters in Tag Assistant.
 - [ ] Repeat with **Decline**. Verify analytics remains denied and no GA4 tag
       fires for the test interactions.
-- [ ] Reload after saving **Accept**. Verify the Initialization trigger fires
-      the Google tag once; the stored choice should not create a second
-      `consent_granted` trigger.
 - [ ] Open **GA4** → **Admin** → **DebugView** while Preview is connected.
       Verify accepted-session events and their categorical parameters appear.
 - [ ] Test WhatsApp, phone, email, map, internal CTA, outbound, both kids
