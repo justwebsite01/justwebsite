@@ -1884,15 +1884,7 @@
       errTimer = setTimeout(() => b.classList.remove('show'), 7000);
     }
 
-    /* ═══════════════════════════════════════════════════════════════
-       GOOGLE SHEETS DATA FEED
-       1. Deploy the Apps Script (Code.gs) as a Web App and paste its /exec URL below.
-       2. SHEETS_TOKEN must match SECRET in Code.gs (basic spam guard — it is visible in page source).
-       Data is sent ONLY when the visitor ticks the consent box.
-    ═══════════════════════════════════════════════════════════════ */
-    const SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyrkrb0p6ojU47Pd0-F0hyd1zfA0pUkK9XZL0LW5j3D2rMjTlAeAeI5RNfr2VkNny4/exec';          /* e.g. 'https://script.google.com/macros/s/AKfy.../exec' */
-    const SHEETS_TOKEN = 'Asmi@1102';
-
+   
     function sendToSheet(rec) {
       try {
         if (!SHEETS_WEBHOOK_URL) return;
