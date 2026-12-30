@@ -2,7 +2,7 @@
 
 > Advocates, Notary & Legal Consultants in Pune, Maharashtra, India.
 
-Last updated: 2026-12-28
+Last updated: 2026-12-30
 
 Dhende Associates is a Pune legal practice. This site provides information about
 the firm's services and general legal-information tools. Website content and
@@ -22,21 +22,14 @@ calculator results are not individual legal advice or a guarantee of an outcome.
 ## Page index
 
 - [Homepage](https://www.dhendeassociates.com/): Firm overview, Pune practice areas, contact information and service summaries.
-- [Notary public Pune](https://www.dhendeassociates.com/notary-public-pune.html): General information on affidavits, attestation, powers of attorney and document formalities.
-- [Property lawyer Pune](https://www.dhendeassociates.com/property-lawyer-pune.html): Property due diligence, title searches, sale deeds, registration and NRI considerations.
 - [Leave and licence](https://www.dhendeassociates.com/leave-license-service.html): Information about preparing and registering leave-and-licence agreements in Maharashtra.
-- [Motor accident claim lawyer Pune](https://www.dhendeassociates.com/motor-accident-claim-lawyer-pune.html): General guidance on motor accident claims and MACT processes.
-- [Insurance claim dispute lawyer Pune](https://www.dhendeassociates.com/insurance-claim-dispute-lawyer-pune.html): Claim-rejection records, insurer communications and possible dispute routes.
 - [Criminal law Pune](https://www.dhendeassociates.com/criminal-law.html): General information on criminal procedure, bail and defence matters.
 - [Cheque bounce lawyer Pune](https://www.dhendeassociates.com/cheque-bounce-lawyer-pune.html): Section 138 Negotiable Instruments Act process and limitation considerations.
 - [Cyber fraud recovery](https://www.dhendeassociates.com/cyber-fraud-recovery.html): Steps and records relevant to cyber-fraud reporting and recovery enquiries.
 - [Family law Pune](https://www.dhendeassociates.com/family-law.html): General information on family disputes, divorce, maintenance and custody.
 - [Succession and heirship](https://www.dhendeassociates.com/succession-heirship.html): Information on succession certificates, heirship, probate and administration.
-- [Will drafting Pune](https://www.dhendeassociates.com/will-drafting-registration-pune.html): Will preparation, execution, witnesses and registration considerations.
 - [Civil litigation Pune](https://www.dhendeassociates.com/civil-litigation-pune.html): General information on civil disputes, injunctions and court processes.
 - [Consumer protection lawyers Pune](https://www.dhendeassociates.com/consumer-protection-Lawyers-Pune.html): Consumer complaints, Commission jurisdiction, limitation, documents and redressal routes under the Consumer Protection Act, 2019.
-- [Labour and employment law Pune](https://www.dhendeassociates.com/labour-employment-lawyer-pune.html): Workplace and employment matter guidance.
-- [Legal FAQs Pune](https://www.dhendeassociates.com/faq.html): Short general answers linked to detailed service guides and tools.
 - [Legal resources](https://www.dhendeassociates.com/blog.html): Index of service guides, checklists, calculators and educational material.
 - [Motor accident claim estimator](https://www.dhendeassociates.com/motor-accident-claim-estimator.html): Indicative tool for exploring motor accident claim inputs and assumptions.
 - [Maharashtra stamp duty estimator](https://www.dhendeassociates.com/maharashtra-stampduty-estimator.html): Indicative stamp-duty tool; verify applicable rates and requirements independently.
