@@ -2072,36 +2072,6 @@
       field.addEventListener('input', () => field.setCustomValidity(''));
     });
 
-    function trackEvent(eventName, parameters = {}) {
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', eventName, parameters);
-      }
-    }
-
-    document.addEventListener('click', event => {
-      const link = event.target.closest('a[href]');
-      if (!link) return;
-
-      const url = new URL(link.href, window.location.href);
-      if (url.hostname === 'wa.me') {
-        trackEvent('whatsapp_click', {
-          link_text: link.textContent.trim().slice(0, 100),
-          link_url: url.origin + url.pathname,
-          page_location: window.location.href
-        });
-      } else if (url.protocol === 'tel:') {
-        const section = link.closest('section');
-        trackEvent('phone_click', {
-          link_location: section && section.id ? section.id : 'site_navigation',
-          page_location: window.location.href
-        });
-      } else if (url.protocol === 'mailto:') {
-        trackEvent('email_click', {
-          page_location: window.location.href
-        });
-      }
-    });
-
     /* ── Enquiry form — opens WhatsApp with entered details ── */
     function submitForm(event) {
       event.preventDefault();
@@ -2121,11 +2091,13 @@
       });
       if (!form.reportValidity()) return;
 
-      trackEvent('generate_lead', {
-        lead_method: 'whatsapp_form',
-        matter_type: matter || 'not_selected',
-        page_location: window.location.href
-      });
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'generate_lead', {
+          lead_method: 'whatsapp_form',
+          matter_type: matter || 'not_selected',
+          page_location: window.location.href
+        });
+      }
 
       // Build WhatsApp message with all form fields
       const waText = encodeURIComponent(
@@ -2146,6 +2118,7 @@
     }
   </script>
   <script src="service-worker-registration.js" defer></script>
+  <script src="analytics-events.js" defer></script>
 </body>
 
 </html>
