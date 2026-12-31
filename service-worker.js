@@ -4,7 +4,7 @@
  */
 
 const CACHE_PREFIX = 'dhende-';
-const CACHE_NAME = `${CACHE_PREFIX}v2`;
+const CACHE_NAME = `${CACHE_PREFIX}v3`;
 const OFFLINE_URL = new URL('./offline.html', self.registration.scope).href;
 
 const CACHE_ASSETS = [
@@ -95,6 +95,27 @@ self.addEventListener('fetch', (event) => {
         return new Response('You are offline. Please try again when you have an internet connection.', {
           status: 503,
           statusText: 'Service Unavailable',
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        });
+      }
+    })());
+    return;
+  }
+
+  if (url.pathname.endsWith('/analytics-events.js') || url.pathname.endsWith('/service-worker-registration.js')) {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch (error) {
+        const cachedResponse = await caches.match(request);
+        if (cachedResponse) return cachedResponse;
+        return new Response('This analytics resource is unavailable.', {
+          status: 503,
           headers: { 'Content-Type': 'text/plain; charset=utf-8' }
         });
       }
