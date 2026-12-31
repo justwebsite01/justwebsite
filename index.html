@@ -2068,6 +2068,22 @@
     }
 
     const enquiryForm = document.getElementById('enquiry-form');
+    let enquiryStarted = false;
+    enquiryForm.addEventListener('focusin', () => {
+      if (enquiryStarted) return;
+      enquiryStarted = true;
+      if (typeof window.trackEvent === 'function') {
+        window.trackEvent('form_start', { form_id: 'enquiry_form' });
+      }
+    });
+    enquiryForm.addEventListener('invalid', (event) => {
+      if (typeof window.trackEvent === 'function') {
+        window.trackEvent('form_validation_error', {
+          form_id: 'enquiry_form',
+          field_name: event.target.name || 'unknown'
+        });
+      }
+    }, true);
     [enquiryForm.elements.name, enquiryForm.elements.phone].forEach(field => {
       field.addEventListener('input', () => field.setCustomValidity(''));
     });
@@ -2111,7 +2127,13 @@
       );
 
       // Open WhatsApp with pre-filled message, then show success
-      window.open('https://wa.me/918149135283?text=' + waText, '_blank', 'noopener');
+      const handoff = window.open('https://wa.me/918149135283?text=' + waText, '_blank', 'noopener');
+      if (typeof window.trackEvent === 'function') {
+        window.trackEvent('whatsapp_handoff', {
+          form_id: 'enquiry_form',
+          popup_opened: handoff !== null
+        });
+      }
 
       document.getElementById('form-fields').style.display = 'none';
       document.getElementById('form-success').style.display = 'block';
