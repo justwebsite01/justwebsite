@@ -744,6 +744,7 @@ function setH(id,msg,e){var h=document.getElementById('h-'+id),i=document.getEle
 function clrH(){Object.keys(DHINTS).forEach(function(k){setH(k,DHINTS[k],false)})}
 
 function doReset(){
+  if(window.trackEvent)window.trackEvent('limitation_reset');
   ['chequeDate','presentationDate','dishonourDate','noticeDate','deliveryDate','payeeName','drawerName','chequeAmount','chequeNumber','bankName','branchName'].forEach(function(id){var el=document.getElementById(id);if(el){el.value='';el.className=''}});
   var hn=document.getElementById('h-chequeNumber');if(hn){hn.textContent='Must be exactly 6 digits';hn.className='hint'}
   var fp=document.getElementById('feePreview');fp.textContent='Enter amount above';fp.style.color='#9C8878';
@@ -763,7 +764,10 @@ function doCalc(){
   if(!ndV){setH('noticeDate','Required',true);ok=false}
   if(!dvV){setH('deliveryDate','Required',true);ok=false}
   if(cn.length>0&&cn.length!==6){cnEl.className='ef';document.getElementById('h-chequeNumber').textContent='⚠ Must be exactly 6 digits (entered: '+cn.length+')';document.getElementById('h-chequeNumber').className='hint e';ok=false}
-  if(!ok)return;
+  if(!ok){
+    if(window.trackEvent)window.trackEvent('limitation_calculate',{status:'validation_error'});
+    return;
+  }
 
   var cd=parseD(cdV),pd=parseD(pdV),dd=parseD(ddV),nd=parseD(ndV),dvd=parseD(dvV);
   var vEnd=addM(cd,3),nDL=addD(dd,30),ppE=addD(dvd,15),cDL=addM(addD(ppE,1),1);
@@ -778,6 +782,11 @@ function doCalc(){
   if(!noticeOk)breaches.push({icon:'📬',title:'Legal Demand Notice — Limitation Breached',desc:'Notice issued <strong>'+fmtS(nd)+'</strong> after the 30-day window from dishonour date <strong>'+fmtS(dd)+'</strong>. Deadline was <strong>'+fmtS(nDL)+'</strong>. Section 138 proviso (b) mandates notice within 30 days.'});
   if(!cOpen)breaches.push({icon:'⚖️',title:'Complaint Filing — Limitation Period Expired',desc:'The one-month complaint window (Section 142(1)(b)) expired on <strong>'+fmtS(cDL)+'</strong>. The matter cannot be filed as of right under Section 142. The court may take cognizance after the period under the proviso to Section 142(1)(b) if sufficient cause is shown.'});
   var barred=breaches.length>0;
+  if(window.trackEvent)window.trackEvent('limitation_calculate',{
+    status:'success',
+    limitation_breached:barred,
+    complaint_window:cOpen?'open':'expired'
+  });
 
   document.getElementById('results').style.display='block';
 
@@ -844,6 +853,7 @@ function doCalc(){
    TAB 2 — ACTION DATE PLANNER
 ══════════════════════════════ */
 function doPlanReset(){
+  if(window.trackEvent)window.trackEvent('action_plan_reset');
   ['p-chqDate','p-dishDate','p-payee','p-drawer','p-amt'].forEach(function(id){var el=document.getElementById(id);if(el){el.value='';el.className=''}});
   ['h-p-chqDate','h-p-dishDate'].forEach(function(id){var el=document.getElementById(id);if(el){el.textContent=id==='h-p-chqDate'?'Date printed on the cheque':"Date of the bank's return memo";el.className='hint'}});
   document.getElementById('planResults').style.display='none';
@@ -861,10 +871,19 @@ function doPlan(){
   var ok=true;
   if(!cdV){document.getElementById('h-p-chqDate').textContent='Required';document.getElementById('h-p-chqDate').className='hint e';document.getElementById('p-chqDate').className='ef';ok=false}
   if(!ddV){document.getElementById('h-p-dishDate').textContent='Required';document.getElementById('h-p-dishDate').className='hint e';document.getElementById('p-dishDate').className='ef';ok=false}
-  if(!ok)return;
+  if(!ok){
+    if(window.trackEvent)window.trackEvent('action_plan_generate',{status:'validation_error'});
+    return;
+  }
 
   var cd=parseD(cdV),dd=parseD(ddV);
-  if(dd<cd){document.getElementById('h-p-dishDate').textContent='⚠ Dishonour date cannot be before cheque date';document.getElementById('h-p-dishDate').className='hint e';document.getElementById('p-dishDate').className='ef';return}
+  if(dd<cd){
+    document.getElementById('h-p-dishDate').textContent='⚠ Dishonour date cannot be before cheque date';
+    document.getElementById('h-p-dishDate').className='hint e';
+    document.getElementById('p-dishDate').className='ef';
+    if(window.trackEvent)window.trackEvent('action_plan_generate',{status:'validation_error'});
+    return;
+  }
 
   var now=today();
 
@@ -878,6 +897,8 @@ function doPlan(){
   var ppEnd_late   = addD(noticeDL,15);   /* Latest payment period end    */
   var complaint_earliest = addD(ppEnd_early,1);  /* Earliest complaint date  */
   var complaint_latest   = addM(addD(ppEnd_late,1),1);  /* Absolute last complaint date */
+
+  if(window.trackEvent)window.trackEvent('action_plan_generate',{status:'success'});
 
   /* ── ACTIONS array ── */
   var ACTIONS=[
@@ -1020,7 +1041,13 @@ function doPlan(){
 
 /* ── PRINT HELPERS ── */
 (function(){var t0=document.title;
- window.addEventListener('beforeprint',function(){document.getElementById('phDate').textContent=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});document.title='Section 138 NI Act - Limitation Report'});
+ window.addEventListener('beforeprint',function(){
+   var activePane=document.querySelector('.tab-pane.active');
+   var reportType=activePane&&activePane.id==='tab-plan'?'action_plan':'limitation_report';
+   if(window.trackEvent)window.trackEvent('report_print',{report_type:reportType});
+   document.getElementById('phDate').textContent=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
+   document.title='Section 138 NI Act - Limitation Report';
+ });
  window.addEventListener('afterprint',function(){document.title=t0});
  var r=document.getElementById('results');if(r)r.style.display='none';})();
 </script>
