@@ -2,8 +2,11 @@
   'use strict';
 
   function trackEvent(eventName, parameters = {}) {
-    if (typeof window.gtag === 'function') {
+    if (typeof window.gtag !== 'function') return;
+    try {
       window.gtag('event', eventName, parameters);
+    } catch (error) {
+      console.warn('[Analytics] Event tracking failed:', eventName, error);
     }
   }
 
